@@ -1,0 +1,5 @@
+anomalib
+scikit-learn
+scipy
+pandas
+matplotlib
