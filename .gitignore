@@ -1,0 +1,24 @@
+# Données et résultats lourds
+data/
+*.zip
+*.tar.xz
+
+# Modèles et banques mémoire
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.faiss
+checkpoints/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Divers
+.vscode/
+.DS_Store
+.env
