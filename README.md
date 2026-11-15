@@ -5,8 +5,8 @@ par alignement de statistiques de caractéristiques et recalibration
 conforme du seuil (PatchCore, MVTec AD).
 
 ## Équipe
-- Imane
-- (nom de ton binôme)
+- Imane Hamraoui
+- Maroua Lhassouani
 
 ## Installation
 pip install -r requirements.txt
