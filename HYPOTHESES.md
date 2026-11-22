@@ -39,3 +39,28 @@ Les images de calibration viennent de train/good, jamais du dossier test.
 Le seuil n'est jamais choisi sur le test. Le F1 "oracle" sert seulement à comparer.
 Le découpage est fixé par une graine avant les expériences.
 Les réglages sont choisis sur des décalages de validation, pas sur le test.
+
+---
+
+## Révision du protocole (22/11/2026)
+
+- Sévérités : 1, 3 et 5 servent au **test** ; 2 et 4 servent à la **validation** (choix des méthodes et des réglages). Le choix d'une méthode n'utilise jamais les niveaux 1, 3, 5.
+- Calibration : pour B2 et B3, les images de calibration sont coupées en deux moitiés distinctes : une moitié pour estimer les statistiques cibles de B2, l'autre pour le seuil B3. Une même image ne sert jamais aux deux.
+- Le seuil source est calculé sur cette seconde moitié. Avec moins d'images, le quantile conforme change légèrement : carpet passe de 35,7 % à 42,9 % de fausses alarmes sous l'éclairage de référence (2 images sur 28). C'est un effet de taille d'échantillon, pas une erreur.
+- Contrôle supplémentaire : validation croisée à 2 plis **par images** (moitiés A/B du test, stratifiées par type de défaut). On choisit sur A (niveaux 2, 4) et on note sur B (niveaux 1, 3, 5), puis on échange.
+
+## Bilan des hypothèses testées (22/11/2026)
+
+- **H1 : partiellement réfutée.** La dérive des statistiques prédit surtout le **taux de fausses alarmes** (Spearman ρ = 0,64 pour layer2 et 0,76 pour layer3, p < 0,0001), mais peu l'AUROC (ρ ≤ 0,33). Elle n'est pas plus forte pour layer2 que pour layer3. Conclusion : la dérive abîme le **seuil** plus que le **classement**.
+- **H2 : confirmée.** L'AUROC reste ≥ 0,97 alors que le taux de fausses alarmes au seuil source monte à 20–50 % (> 3 × alpha). 69 à 100 % de la perte de F1 vient du seuil.
+- **H3, partie B3 : confirmée en partie.** B3 ramène les fausses alarmes de 20–50 % à 7–13 % en moyenne, sous 5 % pour bottle et hazelnut. Pas pour carpet, où l'hypothèse d'échangeabilité n'est pas respectée (test KS).
+- **H3, partie B2 : nuancée.** B2 améliore un peu l'AUROC (validation : 0,993 → 0,997 avec B2b), surtout sur le pire cas (bottle, ombrage niveau 4 : 0,922 → 0,982). Son effet le plus fort est inattendu : **combiné à B3**, il fait tomber les fausses alarmes de carpet de 26,8 % à 1,1 %. B2 et B3 sont complémentaires.
+- **Choix de la méthode (sur la validation, niveaux 2 et 4) : B2b + B3.** AUROC 0,997, fausses alarmes 1,1 %, F1 0,987 (vanilla + B3 : 0,993 / 10,1 % / 0,973). Même classement ensuite sur le test (niveaux 1, 3, 5).
+- **H4 pour B3 : confirmée.** Il faut au moins 19 images (alpha = 5 %) ou 9 (alpha = 10 %). Avec 20 images la garantie tient, et plus d'images améliore surtout la stabilité.
+- **H4 pour B2 : confirmée.** B2a avec 1 seule image cible s'effondre (F1 0,399 ; AUROC hazelnut 0,511). Avec 5 à 20 images, les résultats sont stables. B2b n'a besoin d'aucune image cible.
+
+## Prédictions B2c et B1 (22/11/2026, écrites AVANT les expériences)
+
+- **B2c (CORAL, k images cibles) :** classement (AUROC) proche de B2a avec le même k ; k = 5 moins stable que k = 20 ; ne battra pas B2b + B3 en F1, car carpet a besoin d'une correction image par image.
+- **B1 (banque augmentée, même taille de banque que vanilla) :** AUROC légèrement meilleure sous éclairage décalé (surtout bottle / ombrage) ; légère perte possible sans décalage (carpet) ; ne corrige pas les fausses alarmes au seuil source (B3 reste nécessaire) ; B1 + B3 restera en dessous de B2b + B3.
+- **Validation croisée par images :** B2b + B3 restera la méthode choisie dans les deux plis.
