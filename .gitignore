@@ -23,3 +23,11 @@ __pycache__/
 .DS_Store
 .env
 desktop.ini
+
+# Caches de scores (recalculables avec le notebook, trop lourds pour Git)
+*.npz
+*.pkl
+*.tmp
+results/cache_scores/
+results/b2_scores_images/
+.pytest_cache/
