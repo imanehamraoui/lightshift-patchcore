@@ -64,3 +64,19 @@ Les réglages sont choisis sur des décalages de validation, pas sur le test.
 - **B2c (CORAL, k images cibles) :** classement (AUROC) proche de B2a avec le même k ; k = 5 moins stable que k = 20 ; ne battra pas B2b + B3 en F1, car carpet a besoin d'une correction image par image.
 - **B1 (banque augmentée, même taille de banque que vanilla) :** AUROC légèrement meilleure sous éclairage décalé (surtout bottle / ombrage) ; légère perte possible sans décalage (carpet) ; ne corrige pas les fausses alarmes au seuil source (B3 reste nécessaire) ; B1 + B3 restera en dessous de B2b + B3.
 - **Validation croisée par images :** B2b + B3 restera la méthode choisie dans les deux plis.
+
+## Bilan des prédictions B2c, B1 et validation croisée (09/12/2026, APRÈS les expériences)
+
+Les prédictions ci-dessus n'ont pas été modifiées ; voici ce que les résultats en disent.
+
+- **B2c « AUROC proche de B2a avec le même k » : réfutée.** B2c est nettement moins bon (validation : AUROC 0,825 pour k = 5 et 0,970 pour k = 20, contre 0,993 et 0,995 pour B2a), et il dégrade même les images sans décalage (hazelnut : 0,581 avec k = 5). Avec 1 536 canaux et seulement 5 à 20 images, la covariance cible reste mal estimée malgré Ledoit-Wolf.
+- **B2c « k = 5 moins stable que k = 20 » : confirmée** (écart-type du F1 avec B3 : 0,437 contre 0,301).
+- **B2c « ne battra pas B2b + B3 » : confirmée** (F1 avec B3 : 0,707 au mieux, contre 0,987).
+- **B1 « AUROC meilleure sous décalage, surtout ombrage » : confirmée** (test, moyenne des 3 catégories : ombrage 0,979 → 0,996, gamma 0,988 → 0,994).
+- **B1 « légère perte sans décalage (carpet) » : réfutée**, pas de perte (carpet 0,987 → 0,990).
+- **B1 « ne corrige pas les fausses alarmes au seuil source » : partiellement confirmée.** Elles baissent (40,8 % → 17,7 %) mais restent plus de 3 fois au-dessus de alpha : B3 reste nécessaire.
+- **B1 « B1 + B3 restera en dessous de B2b + B3 » : confirmée** (F1 0,977 contre 0,984 ; fausses alarmes 10,3 % contre 1,4 %).
+- **H3, partie B1 (« moins d'un point à budget égal ») : confirmée pour l'AUROC** (+0,5 point : 0,991 → 0,996).
+- **Validation croisée « B2b + B3 choisi dans les deux plis » : confirmée.**
+- **GO/NO-GO 2 : GO.** B2b + B3 fait passer le F1 de 0,940 à 0,984 et les fausses alarmes de 40,8 % à 1,4 % sur le test (sévérités 1, 3, 5).
+- **Point à discuter dans le rapport :** le test KS rejette l'échangeabilité calibration/test sans décalage pour carpet (p < 0,001) et aussi pour hazelnut (p = 0,033, écart dans le sens favorable). La garantie de B3 n'est donc pas formellement applicable à ces deux catégories.
