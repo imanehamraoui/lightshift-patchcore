@@ -1,0 +1,13 @@
+categorie,couche,comparee a,rho,p
+bottle,derive_layer2,chute_auroc,0.33,0.2345
+bottle,derive_layer2,hausse_fpr,0.59,0.0212
+bottle,derive_layer3,chute_auroc,0.45,0.0909
+bottle,derive_layer3,hausse_fpr,0.82,0.0002
+carpet,derive_layer2,chute_auroc,0.32,0.2521
+carpet,derive_layer2,hausse_fpr,0.76,0.0009
+carpet,derive_layer3,chute_auroc,0.36,0.1849
+carpet,derive_layer3,hausse_fpr,0.8,0.0003
+hazelnut,derive_layer2,chute_auroc,,
+hazelnut,derive_layer2,hausse_fpr,0.59,0.0202
+hazelnut,derive_layer3,chute_auroc,,
+hazelnut,derive_layer3,hausse_fpr,0.59,0.0202

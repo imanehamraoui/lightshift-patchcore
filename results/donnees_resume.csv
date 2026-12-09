@@ -1,0 +1,4 @@
+categorie,taille image,train normales,-> banque (80 %),-> calibration (20 %),test normales,test defauts,% defauts dans test,types de defauts,masques
+bottle,900x900,209,168,41,20,63,75.9,3,63
+carpet,1024x1024,280,224,56,28,89,76.1,5,89
+hazelnut,1024x1024,391,313,78,40,70,63.6,4,70

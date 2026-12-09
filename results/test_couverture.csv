@@ -1,0 +1,13 @@
+scenario,alpha,n,n minimum,FPR moyen,FPR max (1000 tirages),garantie tenue
+meme eclairage,0.05,5,19,0.0,0.0,True
+meme eclairage,0.05,9,19,0.0,0.0,True
+meme eclairage,0.05,19,19,0.0505,0.3285,True
+meme eclairage,0.05,20,19,0.0474,0.2815,True
+meme eclairage,0.05,50,19,0.0401,0.214,True
+meme eclairage,0.1,5,9,0.0,0.0,True
+meme eclairage,0.1,9,9,0.0979,0.5255,True
+meme eclairage,0.1,19,9,0.1,0.4455,True
+meme eclairage,0.1,20,9,0.0939,0.4935,True
+meme eclairage,0.1,50,9,0.0973,0.2755,True
+"eclairage change, seuil ancien",0.05,20,19,0.3774,0.828,False
+"eclairage change, seuil recalcule (B3)",0.05,20,19,0.0482,0.292,True

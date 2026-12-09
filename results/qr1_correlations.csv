@@ -1,0 +1,5 @@
+couche,comparee a,rho,p,significatif (p<0.05)
+derive_layer2,chute_auroc,0.25,0.1017,False
+derive_layer2,hausse_fpr,0.64,0.0,True
+derive_layer3,chute_auroc,0.33,0.0267,True
+derive_layer3,hausse_fpr,0.76,0.0,True

@@ -1,0 +1,16 @@
+categorie,dossier test,images
+bottle,good,20
+bottle,broken_large,20
+bottle,broken_small,22
+bottle,contamination,21
+carpet,good,28
+carpet,color,19
+carpet,cut,17
+carpet,hole,17
+carpet,metal_contamination,17
+carpet,thread,19
+hazelnut,good,40
+hazelnut,crack,18
+hazelnut,cut,17
+hazelnut,hole,18
+hazelnut,print,17
