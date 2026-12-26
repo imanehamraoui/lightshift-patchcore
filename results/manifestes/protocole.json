@@ -1,0 +1,64 @@
+{
+  "version": "protocole-v1",
+  "categories": [
+    "bottle",
+    "carpet",
+    "hazelnut"
+  ],
+  "graines": [
+    0,
+    1,
+    2
+  ],
+  "graine_plis": 0,
+  "ratio_calibration": 0.2,
+  "ratio_coreset": 0.1,
+  "alpha": 0.05,
+  "alpha_secondaire": 0.1,
+  "severites_validation": [
+    2,
+    4
+  ],
+  "severites_test": [
+    1,
+    3,
+    5
+  ],
+  "pli_choix": "A",
+  "pli_resultats_finaux": "B",
+  "courbe_en_n": {
+    "decision": "option a : n limite aux images de calib_b3 ; la banque ne change pas",
+    "b3_n": [
+      1,
+      5,
+      9,
+      19,
+      "max"
+    ],
+    "max": {
+      "bottle": 21,
+      "carpet": 28,
+      "hazelnut": 39
+    },
+    "tirages": 50,
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "b2a_k": [
+      1,
+      5,
+      10,
+      "toutes les images de calib_b2"
+    ]
+  },
+  "regle_de_choix": "meilleur F1 avec B3 sur le pli A (severites 2 et 4), si son FPR moyen <= 2 alpha ; si les IC 95 % se recouvrent, on garde la configuration la plus simple (le moins de briques)",
+  "modele_de_comparaison": "STFPM (ResNet-18)",
+  "mvtec_ad2": "test_public regarde une fois + 2 soumissions serveur au plus (vanilla, B2b + B3)",
+  "extensions": {
+    "grid": "4e categorie ; manifestes crees par le meme script et les memes graines avant tout calcul sur grid",
+    "adabn_reseau": "BatchNorm recalcule sur calib_b2 seulement, copie du reseau",
+    "b4_adaptateur_1x1": "optionnel, apres I2, I4 et I5",
+    "demo_en_ligne": "Hugging Face Spaces, licence MVTec citee"
+  }
+}
