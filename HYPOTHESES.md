@@ -80,3 +80,26 @@ Les prédictions ci-dessus n'ont pas été modifiées ; voici ce que les résult
 - **Validation croisée « B2b + B3 choisi dans les deux plis » : confirmée.**
 - **GO/NO-GO 2 : GO.** B2b + B3 fait passer le F1 de 0,940 à 0,984 et les fausses alarmes de 40,8 % à 1,4 % sur le test (sévérités 1, 3, 5).
 - **Point à discuter dans le rapport :** le test KS rejette l'échangeabilité calibration/test sans décalage pour carpet (p < 0,001) et aussi pour hazelnut (p = 0,033, écart dans le sens favorable). La garantie de B3 n'est donc pas formellement applicable à ces deux catégories.
+
+
+## Protocole v1 et prédictions S9-S11 (26/12/2026, AVANT les expériences)
+
+### Protocole (tag `protocole-v1`)
+- Manifestes : `results/manifestes/manifeste_graine{0,1,2}.csv` ; la graine 0 reprend exactement le découpage S1-S8.
+- Rôles séparés : banque (80 % de train/good), `calib_b2` (alignement B2), `calib_b3` (seuil B3), test.
+- Test coupé en deux plis stratifiés par type de défaut : pli A pour choisir (sévérités 2 et 4), pli B pour les résultats finaux (sévérités 1, 3, 5). MVTec AD 2 n'est utilisé qu'une fois, à la fin.
+- Statistiques : 3 graines (0, 1, 2) pour le découpage et le coreset ; IC 95 % par bootstrap sur les images (1 000 tirages) ; test de Wilcoxon apparié, correction de Holm ; significatif si p < 0,05.
+- Courbe en n : n ∈ {0, 1, 5, 10, 20, max} avec max = taille de `calib_b3` (option a : la banque ne change pas) ; α = 5 % et α = 10 %.
+
+### Règle de choix de la configuration finale (fixée avant les résultats)
+Meilleur F1 avec B3 sur le pli A (sévérités 2 et 4), à condition que son FPR moyen soit ≤ 2α = 10 %. Si les IC 95 % de F1 se recouvrent, on garde la configuration la plus simple (le moins de briques). Rappel, FPR, F1 et nombre de défauts manqués sont toujours rapportés ensemble.
+
+### Prédictions
+- **P1, graines (I2).** Sur le pli B, B2b + B3 garde un F1 moyen ≥ 0,97 pour chacune des 3 graines, avec un écart-type entre graines < 0,01.
+- **P2, rappel (I1, I2).** B2b + B3 a un rappel moyen ≥ 0,95 ; il manque moins de défauts que B3 seul, car l'alignement améliore aussi le classement.
+- **P3, B1 (I2).** L'IC 95 % de la différence de F1 entre B1 + B2b + B3 et B2b + B3 contient 0 : pas de gain établi pour B1, donc B2b + B3 reste la configuration retenue (règle de simplicité).
+- **P4, couches (I4).** layer3 seule a plus de fausses alarmes au seuil source que layer2 seule (sa dérive est plus forte, QR1) ; layer2 + layer3 a la meilleure AUROC sans décalage.
+- **P5, coreset (I4).** L'AUROC varie de moins de 1 point entre 1 %, 10 % et 25 % ; à budget égal, l'écart entre B1 et vanilla ne dépasse pas 1 point d'AUROC.
+- **P6, familles de B1 (I4).** La famille ombrage apporte le plus grand gain d'AUROC sous ombrage ; aucune famille seule ne ramène le FPR au seuil source sous 10 %.
+- **P7, MVTec AD 2 (I5).** Sous éclairage réel, le gain de F1 de B2b + B3 sur vanilla est positif mais plus faible que sur nos décalages synthétiques (moins de +4 points), car un éclairage réel change aussi les ombres et les reflets.
+- **P8, QR6 (I6).** Sous flou et perspective, B2b n'améliore pas l'AUROC (écart < 0,5 point), mais B3 garde le FPR ≤ 10 %.
