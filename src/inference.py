@@ -191,6 +191,17 @@ class Detecteur:
             m2.append((f3 ** 2).mean(dim=(2, 3)).cpu().numpy())
         return {"moyenne": np.concatenate(m), "moyenne_carres": np.concatenate(m2)}
 
+    def stats_images(self, images, eclairage=None, niveau=0):
+        # statistiques de layer3 image par image (pour suivre un flux d'images, alerte M3)
+        return self._stats_layer3([self._decaler(im, eclairage, niveau) for im in images])
+
+    def derive_fenetres(self, stats, fenetre=20):
+        # derive de chaque fenetre glissante des "fenetre" dernieres images d'un flux
+        m, m2 = stats["moyenne"], stats["moyenne_carres"]
+        return [derive_depuis_stats(self.stats_layer3, {"moyenne": m[i - fenetre:i],
+                                                        "moyenne_carres": m2[i - fenetre:i]})
+                for i in range(fenetre, len(m) + 1)]
+
     def derive(self, images, eclairage=None, niveau=0):
         # ecart des statistiques de layer3 entre ces images et la banque (base de l'alerte M3)
         imgs = [self._decaler(im, eclairage, niveau) for im in images]
