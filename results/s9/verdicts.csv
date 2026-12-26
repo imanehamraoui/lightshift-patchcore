@@ -1,0 +1,5 @@
+prediction,enonce,mesure,confirmee
+P1,"IC F1 (B2b+B3 - vanilla) > 0 et gain >= 3 points ; FPR plus bas ; F1 >= 0,97 par graine ; ecart-type < 1 point","gain F1 +0.013 [-0.002 ; +0.025], FPR -0.284, F1 par graine 0.982, 0.976, 0.935, ecart-type 0.026",refutee
+P2,IC de la difference de F1 (B1+B2b+B3 - B2b+B3) contient 0,+0.002 [-0.002 ; +0.007],confirmee
+P3,"rappel B2b+B3 >= 0,95, a 3 points au plus sous vanilla ; moins de defauts manques que vanilla + B3","rappel 0.945 (vanilla 0.992), manques 2.07 (vanilla + B3 1.87)",refutee
+P15,"grid : F1 B2b+B3 >= 0,90 et pas plus de 2 points sous vanilla + B3","F1 B2b+B3 0.895, vanilla + B3 0.928",refutee

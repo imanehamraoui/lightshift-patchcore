@@ -1,0 +1,24 @@
+{
+  "categories": [
+    "grid"
+  ],
+  "graines": [
+    0,
+    1,
+    2
+  ],
+  "n_bootstrap": 1000,
+  "alpha": 0.05,
+  "pli_resultats": "B",
+  "severites_resultats": [
+    1,
+    3,
+    5
+  ],
+  "pli_choix": "A",
+  "severites_choix": [
+    2,
+    4
+  ],
+  "configuration_retenue": "vanilla + B3"
+}
