@@ -1,0 +1,16 @@
+categorie,decalage,severite,detection,fausses_alertes,delai_median_images,jamais_detecte
+grid,gamma,1,0.95,0.89,1.0,0.0
+grid,gamma,3,0.985,0.89,1.0,0.0
+grid,gamma,5,1.0,0.89,1.0,0.0
+grid,luminosite,1,0.935,0.89,1.0,0.0
+grid,luminosite,3,1.0,0.89,1.0,0.0
+grid,luminosite,5,1.0,0.89,1.0,0.0
+grid,contraste,1,0.945,0.89,1.0,0.0
+grid,contraste,3,1.0,0.89,1.0,0.0
+grid,contraste,5,1.0,0.89,1.0,0.0
+grid,temperature,1,1.0,0.89,1.0,0.0
+grid,temperature,3,1.0,0.89,1.0,0.0
+grid,temperature,5,1.0,0.89,1.0,0.0
+grid,ombrage,1,0.925,0.89,1.0,0.0
+grid,ombrage,3,0.99,0.89,1.0,0.0
+grid,ombrage,5,1.0,0.89,1.0,0.0

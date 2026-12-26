@@ -88,6 +88,33 @@ Choix sur la **validation** (sévérités 2, 4) (`results/b2_validation_avec_c.c
   F1 0,940 (vanilla) → 0,984 (B2b + B3), fausses alarmes 40,8 % → 1,4 %.
   Ajouter B1 n'apporte presque rien de plus (F1 0,985, 1,3 %).
 
+## Semaines 9-11 : décisions prises en cours de route (notées le 26/12/2026)
+- **Dossiers des images et décalages.** La direction de l'ombrage et la perspective dépendent
+  du chemin complet de l'image (crc32). Trois dossiers ont été utilisés : `/content/data/MVTecAD`
+  (Colab : graines 0 et 1, bottle graine 2), `/kaggle/working/data/MVTecAD` (Kaggle : carpet et
+  hazelnut graine 2, grid) et `data/MVTecAD` (Maroua : M7, M10, M11, AdaBN). Les comparaisons
+  entre méthodes restent appariées (même image décalée pour toutes les méthodes d'un même calcul) ;
+  seule la variabilité entre graines inclut aussi la direction de l'ombre et la perspective.
+  Décision : on ne recalcule pas, on l'écrit dans le rapport et dans `REPRODUCTION.md`.
+- **Seuil B3 à petit n (constat après I2, pli B).** Pour la graine 2, l'image normale
+  `bottle/train/good/141.png` tombe dans calib_b3 avec un score atypique (19,2 contre une médiane
+  de 10,0). Avec 21 images et α = 5 %, le seuil conforme est le maximum : cette image fixe le seuil
+  et le rappel de bottle tombe à 0,746. Elle n'est pas retirée ; elle est expliquée (lien avec la
+  courbe en n). Verdicts inchangés : P1, P3, P15 réfutées, P2 confirmée.
+- **AdaBN (Maroua).** La première version adaptait les images de test mais pas la banque.
+  La correction, et le fait de garder les deux versions, ont été décidés **après avoir vu le premier
+  résultat** : la version corrigée est donc un ajout a posteriori, présentée comme telle.
+- **grid et l'alerte de dérive.** Le seuil de grid est calculé à part (`results/alerte/grid/`) avec
+  la même règle (pli A) ; le verdict de P11 reste sur les 3 catégories prévues. Résultat : seuil 0,213,
+  mais 89 % de fausses alertes sur le pli B sans décalage. Diagnostic (`diagnostic_derive.csv`) : ce sont
+  les images normales qui dérivent (médiane 0,236 pli A, 0,315 pli B), pas les défauts ; avec 10 et 11
+  images normales par pli, le pli A n'est pas représentatif. Le seuil n'est pas modifié après avoir vu
+  le pli B ; un avertissement « alerte non fiable pour grid » est ajouté dans `seuil_alerte.json`.
+  Même cause que le seuil B3 de bottle (graine 2) et la courbe en n : trop peu d'images de calibration.
+- **MVTec AD 2 : Vial retirée avant tout calcul.** Le lien de téléchargement de Vial sur le site de
+  MVTec renvoie le fichier de Sheet Metal. Vial est donc retirée pour une raison pratique, et non à
+  cause d'un résultat. I5 porte sur Fruit Jelly et Sheet Metal.
+
 ## Prochaines étapes (semaines 9–14)
 - Intervalles de confiance par bootstrap et 3 graines (coreset, découpage).
 - Ablations : couches (layer2 seule, layer3 seule), taille du coreset (1, 10, 25 %),

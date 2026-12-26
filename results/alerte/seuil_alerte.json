@@ -3,10 +3,14 @@
   "seuils": {
     "bottle": 0.13682813942432404,
     "carpet": 0.27333909273147583,
-    "hazelnut": 0.10239751636981964
+    "hazelnut": 0.10239751636981964,
+    "grid": 0.21267373859882355
   },
   "couche": "layer3",
   "mesure": "stats.derive (ecart des moyennes + ecart des ecarts-types, medianes, en ecarts-types source)",
   "regle": "seuil qui maximise detection (severites 2 et 4) - fausses alertes (sans decalage), milieu de l'intervalle en cas d'egalite, pli A, graine 0",
-  "graine_banque": 0
+  "graine_banque": 0,
+  "avertissements": {
+    "grid": "Alerte non fiable pour grid : 89 % de fausses alertes sur le pli B sans decalage. Les images normales de grid sont deja loin de la banque et varient beaucoup ; avec 10 et 11 images normales par pli, le pli A n'est pas representatif et le seuil choisi est trop bas."
+  }
 }
