@@ -1,0 +1,136 @@
+categorie,configuration,decalage,severite,fpr
+bottle,vanilla,contraste,1,0.0
+bottle,vanilla,contraste,3,0.06666666666666667
+bottle,vanilla,contraste,5,0.6
+bottle,vanilla,gamma,1,0.0
+bottle,vanilla,gamma,3,0.3333333333333333
+bottle,vanilla,gamma,5,1.0
+bottle,vanilla,luminosite,1,0.0
+bottle,vanilla,luminosite,3,0.0
+bottle,vanilla,luminosite,5,0.2
+bottle,vanilla,ombrage,1,0.03333333333333333
+bottle,vanilla,ombrage,3,0.8333333333333334
+bottle,vanilla,ombrage,5,1.0
+bottle,vanilla,temperature,1,0.0
+bottle,vanilla,temperature,3,0.16666666666666666
+bottle,vanilla,temperature,5,0.6
+bottle,vanilla + B3,contraste,1,0.0
+bottle,vanilla + B3,contraste,3,0.0
+bottle,vanilla + B3,contraste,5,0.0
+bottle,vanilla + B3,gamma,1,0.0
+bottle,vanilla + B3,gamma,3,0.0
+bottle,vanilla + B3,gamma,5,0.0
+bottle,vanilla + B3,luminosite,1,0.0
+bottle,vanilla + B3,luminosite,3,0.0
+bottle,vanilla + B3,luminosite,5,0.03333333333333333
+bottle,vanilla + B3,ombrage,1,0.0
+bottle,vanilla + B3,ombrage,3,0.0
+bottle,vanilla + B3,ombrage,5,0.0
+bottle,vanilla + B3,temperature,1,0.0
+bottle,vanilla + B3,temperature,3,0.0
+bottle,vanilla + B3,temperature,5,0.0
+bottle,B2b + B3,contraste,1,0.03333333333333333
+bottle,B2b + B3,contraste,3,0.06666666666666667
+bottle,B2b + B3,contraste,5,0.03333333333333333
+bottle,B2b + B3,gamma,1,0.0
+bottle,B2b + B3,gamma,3,0.06666666666666667
+bottle,B2b + B3,gamma,5,0.1
+bottle,B2b + B3,luminosite,1,0.03333333333333333
+bottle,B2b + B3,luminosite,3,0.03333333333333333
+bottle,B2b + B3,luminosite,5,0.06666666666666667
+bottle,B2b + B3,ombrage,1,0.03333333333333333
+bottle,B2b + B3,ombrage,3,0.0
+bottle,B2b + B3,ombrage,5,0.0
+bottle,B2b + B3,temperature,1,0.03333333333333333
+bottle,B2b + B3,temperature,3,0.03333333333333333
+bottle,B2b + B3,temperature,5,0.03333333333333333
+carpet,vanilla,contraste,1,0.2857142857142857
+carpet,vanilla,contraste,3,0.4523809523809524
+carpet,vanilla,contraste,5,0.8095238095238095
+carpet,vanilla,gamma,1,0.3333333333333333
+carpet,vanilla,gamma,3,0.8571428571428571
+carpet,vanilla,gamma,5,1.0
+carpet,vanilla,luminosite,1,0.30952380952380953
+carpet,vanilla,luminosite,3,0.38095238095238093
+carpet,vanilla,luminosite,5,0.7380952380952381
+carpet,vanilla,ombrage,1,0.2857142857142857
+carpet,vanilla,ombrage,3,0.35714285714285715
+carpet,vanilla,ombrage,5,0.6666666666666666
+carpet,vanilla,temperature,1,0.5
+carpet,vanilla,temperature,3,0.8095238095238095
+carpet,vanilla,temperature,5,1.0
+carpet,vanilla + B3,contraste,1,0.35714285714285715
+carpet,vanilla + B3,contraste,3,0.40476190476190477
+carpet,vanilla + B3,contraste,5,0.16666666666666666
+carpet,vanilla + B3,gamma,1,0.21428571428571427
+carpet,vanilla + B3,gamma,3,0.0
+carpet,vanilla + B3,gamma,5,0.047619047619047616
+carpet,vanilla + B3,luminosite,1,0.3333333333333333
+carpet,vanilla + B3,luminosite,3,0.30952380952380953
+carpet,vanilla + B3,luminosite,5,0.09523809523809523
+carpet,vanilla + B3,ombrage,1,0.35714285714285715
+carpet,vanilla + B3,ombrage,3,0.40476190476190477
+carpet,vanilla + B3,ombrage,5,0.0
+carpet,vanilla + B3,temperature,1,0.35714285714285715
+carpet,vanilla + B3,temperature,3,0.42857142857142855
+carpet,vanilla + B3,temperature,5,0.40476190476190477
+carpet,B2b + B3,contraste,1,0.07142857142857142
+carpet,B2b + B3,contraste,3,0.023809523809523808
+carpet,B2b + B3,contraste,5,0.023809523809523808
+carpet,B2b + B3,gamma,1,0.047619047619047616
+carpet,B2b + B3,gamma,3,0.023809523809523808
+carpet,B2b + B3,gamma,5,0.0
+carpet,B2b + B3,luminosite,1,0.09523809523809523
+carpet,B2b + B3,luminosite,3,0.07142857142857142
+carpet,B2b + B3,luminosite,5,0.0
+carpet,B2b + B3,ombrage,1,0.09523809523809523
+carpet,B2b + B3,ombrage,3,0.07142857142857142
+carpet,B2b + B3,ombrage,5,0.09523809523809523
+carpet,B2b + B3,temperature,1,0.11904761904761904
+carpet,B2b + B3,temperature,3,0.07142857142857142
+carpet,B2b + B3,temperature,5,0.09523809523809523
+hazelnut,vanilla,contraste,1,0.0
+hazelnut,vanilla,contraste,3,0.0
+hazelnut,vanilla,contraste,5,0.05
+hazelnut,vanilla,gamma,1,0.0
+hazelnut,vanilla,gamma,3,0.0
+hazelnut,vanilla,gamma,5,0.6333333333333333
+hazelnut,vanilla,luminosite,1,0.0
+hazelnut,vanilla,luminosite,3,0.0
+hazelnut,vanilla,luminosite,5,0.0
+hazelnut,vanilla,ombrage,1,0.0
+hazelnut,vanilla,ombrage,3,0.0
+hazelnut,vanilla,ombrage,5,0.0
+hazelnut,vanilla,temperature,1,0.0
+hazelnut,vanilla,temperature,3,0.0
+hazelnut,vanilla,temperature,5,0.016666666666666666
+hazelnut,vanilla + B3,contraste,1,0.0
+hazelnut,vanilla + B3,contraste,3,0.0
+hazelnut,vanilla + B3,contraste,5,0.016666666666666666
+hazelnut,vanilla + B3,gamma,1,0.0
+hazelnut,vanilla + B3,gamma,3,0.0
+hazelnut,vanilla + B3,gamma,5,0.0
+hazelnut,vanilla + B3,luminosite,1,0.0
+hazelnut,vanilla + B3,luminosite,3,0.0
+hazelnut,vanilla + B3,luminosite,5,0.0
+hazelnut,vanilla + B3,ombrage,1,0.0
+hazelnut,vanilla + B3,ombrage,3,0.0
+hazelnut,vanilla + B3,ombrage,5,0.0
+hazelnut,vanilla + B3,temperature,1,0.0
+hazelnut,vanilla + B3,temperature,3,0.0
+hazelnut,vanilla + B3,temperature,5,0.0
+hazelnut,B2b + B3,contraste,1,0.0
+hazelnut,B2b + B3,contraste,3,0.0
+hazelnut,B2b + B3,contraste,5,0.0
+hazelnut,B2b + B3,gamma,1,0.0
+hazelnut,B2b + B3,gamma,3,0.016666666666666666
+hazelnut,B2b + B3,gamma,5,0.0
+hazelnut,B2b + B3,luminosite,1,0.0
+hazelnut,B2b + B3,luminosite,3,0.0
+hazelnut,B2b + B3,luminosite,5,0.016666666666666666
+hazelnut,B2b + B3,ombrage,1,0.0
+hazelnut,B2b + B3,ombrage,3,0.0
+hazelnut,B2b + B3,ombrage,5,0.0
+hazelnut,B2b + B3,temperature,1,0.0
+hazelnut,B2b + B3,temperature,3,0.0
+hazelnut,B2b + B3,temperature,5,0.05
