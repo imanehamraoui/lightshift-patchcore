@@ -120,3 +120,49 @@ def test_metrics(client):
     client.post("/predict", data={"categorie": "bottle", "chemin": "bottle/test/good/000.png"})
     m = client.get("/metrics").json()
     assert m["compteurs"]["predict"] >= 1 and "predict" in m["latences"]
+
+
+# ---------- interface web ----------
+
+def test_accueil_et_fichiers_de_l_interface(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "LightShift" in r.text
+    # chaque fichier cite dans la page est servi, avec le bon type
+    for nom, genre in [("style.css", "text/css"), ("outils.js", "text/javascript"), ("inspection.js", "text/javascript"),
+                       ("surveillance.js", "text/javascript"), ("resultats.js", "text/javascript"),
+                       ("polices/inter-Regular.woff", "font/woff")]:
+        f = client.get(f"/web/{nom}")
+        assert f.status_code == 200 and f.headers["content-type"].startswith(genre), nom
+
+
+def test_l_interface_ne_sert_pas_les_autres_fichiers(client):
+    assert client.get("/web/..%2Fapp.py").status_code == 404
+    assert client.get("/web/polices/LICENCE.txt").status_code == 404
+
+
+def test_predict_renvoie_la_vue_et_les_calques(client):
+    import base64
+    r = client.post("/predict", data={"categorie": "bottle", "chemin": "bottle/test/good/000.png",
+                                      "eclairage": "luminosite", "niveau": 5}).json()
+    vue = Image.open(io.BytesIO(base64.b64decode(r["vue_jpg"])))
+    calque = Image.open(io.BytesIO(base64.b64decode(r["resultats"][0]["couche_png"])))
+    assert vue.size == (api.COTE_VUE, api.COTE_VUE) and calque.mode == "RGBA"
+
+
+def test_image_avec_eclairage_vraiment_applique(client, tmp_path):
+    Image.new("RGB", (64, 64), (200, 200, 200)).save(tmp_path / "bottle" / "test" / "good" / "001.png")
+    lire = lambda u: np.asarray(Image.open(io.BytesIO(client.get(u).content)).convert("RGB")).mean()  # noqa: E731
+    base = "/image?chemin=bottle/test/good/001.png"
+    assert lire(base) == 200 and abs(lire(base + "&eclairage=luminosite&niveau=5") - 60) < 2
+
+
+def test_contour_du_defaut(client, tmp_path):
+    for d in ("test", "ground_truth"):
+        (tmp_path / "bottle" / d / "casse").mkdir(parents=True)
+    Image.new("RGB", (64, 64)).save(tmp_path / "bottle" / "test" / "casse" / "000.png")
+    m = np.zeros((64, 64), np.uint8)
+    m[24:40, 24:40] = 255
+    Image.fromarray(m).save(tmp_path / "bottle" / "ground_truth" / "casse" / "000_mask.png")
+    a = np.asarray(Image.open(io.BytesIO(client.get("/contour?chemin=bottle/test/casse/000.png").content)))[..., 3]
+    assert a.max() == 255 and a[0, 0] == 0 and a[336, 336] == 0      # un trait, pas une tache
+    assert client.get("/contour?chemin=bottle/test/good/000.png").status_code == 404
