@@ -1,0 +1,13 @@
+categorie,methode,materiel,modele_materiel,latence_mediane_ms,latence_p95_ms,memoire_banque_mo,patchs_banque,calibration_20_images_s,pic_memoire_gpu_mo,pic_memoire_processus_mo
+bottle,vanilla,cuda,Tesla T4,64.6,90.8,80.9,13171,0.0,921.7,2848.7
+bottle,B3,cuda,Tesla T4,72.3,97.1,80.9,13171,1.68,921.7,2848.7
+bottle,B2b,cuda,Tesla T4,73.1,95.7,80.9,13171,0.0,921.7,2848.7
+bottle,proposee,cuda,Tesla T4,71.5,82.1,80.9,13171,1.68,921.7,2848.7
+carpet,vanilla,cuda,Tesla T4,99.1,136.8,107.9,17561,0.0,1046.6,2848.7
+carpet,B3,cuda,Tesla T4,99.0,139.4,107.9,17561,1.9,1046.6,2848.7
+carpet,B2b,cuda,Tesla T4,100.5,136.9,107.9,17561,0.0,1046.6,2848.7
+carpet,proposee,cuda,Tesla T4,97.5,134.3,107.9,17561,1.9,1046.6,2848.7
+hazelnut,vanilla,cuda,Tesla T4,96.5,130.8,150.8,24539,0.0,1247.3,2848.7
+hazelnut,B3,cuda,Tesla T4,105.0,135.9,150.8,24539,2.7,1247.3,2848.7
+hazelnut,B2b,cuda,Tesla T4,105.2,138.4,150.8,24539,0.0,1247.3,2848.7
+hazelnut,proposee,cuda,Tesla T4,108.6,140.1,150.8,24539,2.7,1247.3,2848.7
