@@ -1,0 +1,2 @@
+prediction,enonce,mesure,confirmee
+P14 (test_public),"AUROC image de vanilla sur test_public < 0,90",fruit_jelly 0.834; sheet_metal 0.768 ; moyenne 0.801,True
