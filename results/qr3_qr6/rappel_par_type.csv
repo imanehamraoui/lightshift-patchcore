@@ -1,0 +1,31 @@
+categorie,configuration,type_defaut,images,rappel
+bottle,vanilla + B3,broken_large,10,1.0
+bottle,vanilla + B3,broken_small,11,0.9696969696969697
+bottle,vanilla + B3,contamination,11,0.8545454545454545
+bottle,vanilla + B3,good (taux de fausses alarmes),10,0.0022222222222222222
+bottle,B2b + B3,broken_large,10,0.9911111111111112
+bottle,B2b + B3,broken_small,11,0.9595959595959596
+bottle,B2b + B3,contamination,11,0.7636363636363637
+bottle,B2b + B3,good (taux de fausses alarmes),10,0.03777777777777778
+carpet,vanilla + B3,color,10,0.9555555555555556
+carpet,vanilla + B3,cut,9,1.0
+carpet,vanilla + B3,hole,9,0.9728395061728395
+carpet,vanilla + B3,metal_contamination,9,0.9061728395061729
+carpet,vanilla + B3,thread,10,0.9266666666666666
+carpet,vanilla + B3,good (taux de fausses alarmes),14,0.25873015873015875
+carpet,B2b + B3,color,10,0.9644444444444444
+carpet,B2b + B3,cut,9,1.0
+carpet,B2b + B3,hole,9,0.9703703703703703
+carpet,B2b + B3,metal_contamination,9,0.9037037037037037
+carpet,B2b + B3,thread,10,0.8866666666666667
+carpet,B2b + B3,good (taux de fausses alarmes),14,0.06031746031746032
+hazelnut,vanilla + B3,crack,9,0.9382716049382716
+hazelnut,vanilla + B3,cut,9,0.9382716049382716
+hazelnut,vanilla + B3,hole,9,0.9679012345679012
+hazelnut,vanilla + B3,print,9,1.0
+hazelnut,vanilla + B3,good (taux de fausses alarmes),20,0.0011111111111111111
+hazelnut,B2b + B3,crack,9,1.0
+hazelnut,B2b + B3,cut,9,0.9506172839506173
+hazelnut,B2b + B3,hole,9,1.0
+hazelnut,B2b + B3,print,9,1.0
+hazelnut,B2b + B3,good (taux de fausses alarmes),20,0.005555555555555556

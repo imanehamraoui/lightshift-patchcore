@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "bottle",
+    "carpet",
+    "hazelnut"
+  ],
+  "graines": [
+    0,
+    1,
+    2
+  ],
+  "n_bootstrap": 1000,
+  "alpha": 0.05,
+  "pli": "B",
+  "severites": [
+    1,
+    3,
+    5
+  ],
+  "P10_confirmee": false,
+  "images_planche": 12
+}
