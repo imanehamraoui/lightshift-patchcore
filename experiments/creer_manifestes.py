@@ -21,7 +21,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from patchcore import decouper, lister_test           # noqa: E402
 
-CATEGORIES = ["bottle", "carpet", "hazelnut"]
+CATEGORIES = ["bottle", "carpet", "hazelnut", "grid"]
 GRAINES = [0, 1, 2]
 GRAINE_PLIS = 0                     # les plis A/B du test ne changent pas avec la graine
 COLONNES = ["graine", "categorie", "chemin", "role", "label", "type", "pli"]
