@@ -9,6 +9,11 @@ graine,categorie,role,pli,n
 0,carpet,calib_b3,,28
 0,carpet,test,A,56
 0,carpet,test,B,61
+0,grid,banque,,212
+0,grid,calib_b2,,26
+0,grid,calib_b3,,26
+0,grid,test,A,37
+0,grid,test,B,41
 0,hazelnut,banque,,313
 0,hazelnut,calib_b2,,39
 0,hazelnut,calib_b3,,39
@@ -24,6 +29,11 @@ graine,categorie,role,pli,n
 1,carpet,calib_b3,,28
 1,carpet,test,A,56
 1,carpet,test,B,61
+1,grid,banque,,212
+1,grid,calib_b2,,26
+1,grid,calib_b3,,26
+1,grid,test,A,37
+1,grid,test,B,41
 1,hazelnut,banque,,313
 1,hazelnut,calib_b2,,39
 1,hazelnut,calib_b3,,39
@@ -39,6 +49,11 @@ graine,categorie,role,pli,n
 2,carpet,calib_b3,,28
 2,carpet,test,A,56
 2,carpet,test,B,61
+2,grid,banque,,212
+2,grid,calib_b2,,26
+2,grid,calib_b3,,26
+2,grid,test,A,37
+2,grid,test,B,41
 2,hazelnut,banque,,313
 2,hazelnut,calib_b2,,39
 2,hazelnut,calib_b3,,39
