@@ -28,16 +28,31 @@
   "pli_resultats_finaux": "B",
   "courbe_en_n": {
     "decision": "option a : n limite aux images de calib_b3 ; la banque ne change pas",
-    "valeurs": [
-      0,
+    "b3_n": [
+      1,
+      5,
+      9,
+      19,
+      "max"
+    ],
+    "max": {
+      "bottle": 21,
+      "carpet": 28,
+      "hazelnut": 39
+    },
+    "tirages": 50,
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "b2a_k": [
       1,
       5,
       10,
-      20,
-      "max"
-    ],
-    "max": "taille de calib_b3 de la categorie (21 bottle, 28 carpet, 39 hazelnut pour la graine 0)",
-    "remarque": "a alpha = 5 %, B3 n'a pas de seuil fini sous 19 images ; on rapporte aussi alpha = 10 % (9 images)"
+      "toutes les images de calib_b2"
+    ]
   },
-  "regle_de_choix": "meilleur F1 avec B3 sur le pli A (severites 2 et 4), si son FPR moyen <= 2 alpha ; si les IC 95 % se recouvrent, on garde la configuration la plus simple (le moins de briques)"
+  "regle_de_choix": "meilleur F1 avec B3 sur le pli A (severites 2 et 4), si son FPR moyen <= 2 alpha ; si les IC 95 % se recouvrent, on garde la configuration la plus simple (le moins de briques)",
+  "modele_de_comparaison": "STFPM (ResNet-18)",
+  "mvtec_ad2": "test_public regarde une fois + 2 soumissions serveur au plus (vanilla, B2b + B3)"
 }
