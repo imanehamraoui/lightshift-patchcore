@@ -111,6 +111,12 @@ Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté
 
 **Alerte de dérive.** Fenêtre de 20 images, dérive de layer3 (même mesure que QR1). Seuil choisi sur les sévérités 2 et 4, testé sur 1, 3 et 5. Calcul et évaluation : Imane ; intégration dans l'API et l'interface : Maroua.
 
+**Ajouts d'équipe (décidés avant le tag).**
+- *grid* : quatrième catégorie, texture difficile. Ses manifestes sont créés par `experiments/creer_manifestes.py` avec les mêmes règles et les mêmes graines, avant tout calcul sur grid. Mêmes méthodes, mêmes conditions ; rappel et défauts manqués rapportés en premier (comparaison à rappel comparable).
+- *AdaBN sur le réseau* (méthode d'adaptation de la littérature) : statistiques de BatchNorm recalculées sur les images de `calib_b2` uniquement, sur une copie du réseau ; comparé à B2b, avec B3.
+- *B4, adaptateur 1×1* : optionnel, seulement après I2, I4 et I5 ; s'il n'est pas fait, le rapport l'indique.
+- *Démonstration en ligne* (Hugging Face Spaces), avec la licence MVTec citée (usage non commercial).
+
 ### Prédictions (écrites AVANT les calculs)
 - **P1 (3 graines).** Sur le pli B, B2b + B3 bat vanilla en F1 et en FPR, avec un IC de la différence qui exclut 0 (F1 : + 3 points au moins) ; F1 ≥ 0,97 pour chaque graine, écart-type entre graines < 1 point.
 - **P2 (B1).** L'IC de la différence de F1 entre B1 + B2b + B3 et B2b + B3 contient 0, donc pas de gain établi : B2b + B3 reste retenue (règle de simplicité).
@@ -126,3 +132,6 @@ Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté
 - **P12 (STFPM).** AUROC sans décalage plus basse que PatchCore et chute plus forte sous décalage ; son FPR au seuil source explose aussi, et B3 l'aide.
 - **P13 (QR5).** B2b ajoute moins de 10 % de latence ; B3 ne change rien à la latence ; B1 a la même latence et la même mémoire (banque de même taille).
 - **P14 (MVTec AD 2).** AUROC de vanilla sur test_public < 0,90 ; sur les parties à éclairage changeant notées par le serveur, B2b + B3 fait mieux que vanilla, mais avec un gain plus faible que sur nos décalages synthétiques.
+- **P15 (grid).** Sur grid, B2b + B3 garde un F1 ≥ 0,90 et ne fait pas moins bien que vanilla + B3 de plus de 2 points.
+- **P16 (AdaBN sur le réseau).** Avec les mêmes images que calib_b2, AdaBN + B3 ne bat pas B2b + B3 (IC de la différence de F1 qui contient 0, ou qui favorise B2b), pour un coût plus élevé.
+- **P17 (B4, si réalisé).** L'adaptateur gagne au plus 0,5 point d'AUROC sous décalage par rapport à B2b, et B4 + B3 ne bat pas B2b + B3 (IC qui contient 0).

@@ -54,5 +54,11 @@
   },
   "regle_de_choix": "meilleur F1 avec B3 sur le pli A (severites 2 et 4), si son FPR moyen <= 2 alpha ; si les IC 95 % se recouvrent, on garde la configuration la plus simple (le moins de briques)",
   "modele_de_comparaison": "STFPM (ResNet-18)",
-  "mvtec_ad2": "test_public regarde une fois + 2 soumissions serveur au plus (vanilla, B2b + B3)"
+  "mvtec_ad2": "test_public regarde une fois + 2 soumissions serveur au plus (vanilla, B2b + B3)",
+  "extensions": {
+    "grid": "4e categorie ; manifestes crees par le meme script et les memes graines avant tout calcul sur grid",
+    "adabn_reseau": "BatchNorm recalcule sur calib_b2 seulement, copie du reseau",
+    "b4_adaptateur_1x1": "optionnel, apres I2, I4 et I5",
+    "demo_en_ligne": "Hugging Face Spaces, licence MVTec citee"
+  }
 }
