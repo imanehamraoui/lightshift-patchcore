@@ -97,7 +97,7 @@ Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté
 
 **Règle de choix.** Meilleur F1 avec B3 sur le pli A (sévérités 2 et 4), à condition que son FPR moyen soit ≤ 2α = 10 %. Si les IC 95 % de F1 se recouvrent, on garde la configuration la plus simple (le moins de briques). B2b + B3, choisie en semaine 7 et confirmée par la validation croisée, est re-vérifiée avec cette règle sur les 3 graines.
 
-**Localisation.** AU-PRO jusqu'à 30 % de FPR et AUROC pixel. Cartes : distances des patchs agrandies à 224 × 224, flou gaussien σ = 4, masques recadrés comme les images. Conditions : référence et sévérité 3 des 5 éclairages. Méthodes : vanilla, B2b, B1 + B2b.
+**Localisation.** AU-PRO jusqu'à 30 % de FPR et AUROC pixel. Cartes : distances des patchs agrandies à 224 × 224, flou gaussien σ = 4, masques recadrés comme les images. Conditions : référence et sévérité 3 des 5 éclairages. Méthodes : vanilla et B2b (le Detecteur n'a pas de banque B1).
 
 **Courbe en n.** B3 avec n ∈ {1, 5, 9, 19, maximum disponible} images de `calib_b3` (21 bottle, 28 carpet, 39 hazelnut), 50 tirages, α = 5 % et α = 10 %. On s'arrête au maximum disponible : aucune image n'est retirée de la banque, pour ne pas changer les résultats S1-S8. B2a avec k ∈ {1, 5, 10, toutes les images de calib_b2}.
 
@@ -107,7 +107,7 @@ Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté
 
 **Modèle de comparaison.** STFPM (étudiant-enseignant, ResNet-18), mêmes images, mêmes éclairages, mêmes seuils (source et B3), comparé aussi à rappel comparable (FPR quand le rappel atteint 95 %). EfficientAD demande un jeu ImageNet en plus et un entraînement long ; STFPM est de la même famille et tient dans le temps du projet.
 
-**Validation externe : MVTec AD 2.** Partie `test_public` (étiquetée), regardée une seule fois : banque de 200 images de train/good au plus, seuil conforme sur validation/good, aucun réglage. Puis 2 soumissions au plus au serveur officiel pour les parties à éclairage changeant : vanilla et B2b + B3, en respectant les règles du serveur.
+**Validation externe : MVTec AD 2.** Partie `test_public` (étiquetée), regardée une seule fois : banque de 200 images de train/good au plus, seuil conforme sur validation/good, aucun réglage. Puis 2 soumissions au plus au serveur officiel pour les parties à éclairage changeant : vanilla et B2b, en respectant les règles du serveur. Le serveur note la segmentation (AU-PRO et F1 de segmentation, tels qu'il les calcule) ; le seuil des pixels est le quantile 99 % des scores de pixels des images validation/good de MVTec AD 2, le même pour les deux méthodes, fixé avant toute soumission.
 
 **Alerte de dérive.** Fenêtre de 20 images, dérive de layer3 (même mesure que QR1). Seuil choisi sur les sévérités 2 et 4, testé sur 1, 3 et 5. Calcul et évaluation : Imane ; intégration dans l'API et l'interface : Maroua.
 
@@ -127,11 +127,11 @@ Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté
 - **P7 (familles de B1).** L'ombrage porte l'essentiel du gain de B1 ; aucune famille seule ne ramène le FPR au seuil source sous 10 %.
 - **P8 (variante de B2).** Classement inchangé avec IC : B2b ≥ B2a > B2c.
 - **P9 (courbe en n).** Pour B2b + B3, à α = 10 %, 9 images donnent un FPR ≤ 15 % ; à α = 5 %, il faut au moins 19 images, et au-delà le FPR moyen reste proche de α et sa variance baisse. Pour vanilla + B3, carpet reste au-dessus de α quel que soit n.
-- **P10 (QR6).** Sous flou et perspective, B2b n'améliore pas l'AUROC (écart ≤ 0,5 point) ; B3 garde le FPR ≤ 10 %.
+- **P10 (QR6).** Sous flou et perspective, B2b n'améliore pas l'AUROC (écart ≤ 0,5 point) ; pour B2b + B3, en moyenne sur les 3 catégories, le FPR reste ≤ 10 %.
 - **P11 (alerte).** En moyenne sur les 5 éclairages et les 3 catégories, détection ≥ 90 % des fenêtres aux sévérités 3 et 5, ≤ 10 % de fausses alertes sans décalage, détection plus faible à la sévérité 1.
 - **P12 (STFPM).** AUROC sans décalage plus basse que PatchCore et chute plus forte sous décalage ; son FPR au seuil source explose aussi, et B3 l'aide.
 - **P13 (QR5).** B2b ajoute moins de 10 % de latence ; B3 ne change rien à la latence ; B1 a la même latence et la même mémoire (banque de même taille).
-- **P14 (MVTec AD 2).** AUROC de vanilla sur test_public < 0,90 ; sur les parties à éclairage changeant notées par le serveur, B2b + B3 fait mieux que vanilla, mais avec un gain plus faible que sur nos décalages synthétiques.
+- **P14 (MVTec AD 2).** AUROC image de vanilla sur test_public < 0,90. Sur les parties à éclairage changeant, notées par le serveur en segmentation (AU-PRO et F1 de segmentation, seuil des pixels = quantile 99 % sur validation/good), B2b fait mieux que vanilla sur les deux métriques, mais avec un gain plus faible que sur nos décalages synthétiques.
 - **P15 (grid).** Sur grid, B2b + B3 garde un F1 ≥ 0,90 et ne fait pas moins bien que vanilla + B3 de plus de 2 points.
 - **P16 (AdaBN sur le réseau).** Avec les mêmes images que calib_b2, AdaBN + B3 ne bat pas B2b + B3 (IC de la différence de F1 qui contient 0, ou qui favorise B2b), pour un coût plus élevé.
 - **P17 (B4, si réalisé).** L'adaptateur gagne au plus 0,5 point d'AUROC sous décalage par rapport à B2b, et B4 + B3 ne bat pas B2b + B3 (IC qui contient 0).
