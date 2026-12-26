@@ -1,0 +1,10 @@
+{
+  "fenetre": 20,
+  "seuils": {
+    "grid": 0.21267373859882355
+  },
+  "couche": "layer3",
+  "mesure": "stats.derive (ecart des moyennes + ecart des ecarts-types, medianes, en ecarts-types source)",
+  "regle": "seuil qui maximise detection (severites 2 et 4) - fausses alertes (sans decalage), milieu de l'intervalle en cas d'egalite, pli A, graine 0",
+  "graine_banque": 0
+}
