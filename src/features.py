@@ -1,4 +1,6 @@
 # Etape 5 : caracteristiques layer2 + layer3 de WideResNet-50 (pre-entraine, gele)
+import os
+
 import torch
 import torch.nn.functional as F
 import torchvision
@@ -7,7 +9,10 @@ from torchvision import transforms as T
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 # reseau pre-entraine sur ImageNet, utilise sans le modifier
-net = torchvision.models.wide_resnet50_2(weights="DEFAULT").to(device).eval()
+# LIGHTSHIFT_SANS_POIDS=1 : reseau non entraine, seulement pour tester le code sans
+# telechargement (tests hors ligne). Par defaut : poids ImageNet, comme dans toutes les experiences.
+_poids = None if os.environ.get("LIGHTSHIFT_SANS_POIDS") == "1" else "DEFAULT"
+net = torchvision.models.wide_resnet50_2(weights=_poids).to(device).eval()
 
 # redimensionnement et normalisation attendus par le reseau
 tf = T.Compose([

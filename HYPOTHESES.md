@@ -80,3 +80,50 @@ Les prédictions ci-dessus n'ont pas été modifiées ; voici ce que les résult
 - **Validation croisée « B2b + B3 choisi dans les deux plis » : confirmée.**
 - **GO/NO-GO 2 : GO.** B2b + B3 fait passer le F1 de 0,940 à 0,984 et les fausses alarmes de 40,8 % à 1,4 % sur le test (sévérités 1, 3, 5).
 - **Point à discuter dans le rapport :** le test KS rejette l'échangeabilité calibration/test sans décalage pour carpet (p < 0,001) et aussi pour hazelnut (p = 0,033, écart dans le sens favorable). La garantie de B3 n'est donc pas formellement applicable à ces deux catégories.
+
+---
+
+## Protocole-v1 (26/12/2026, figé AVANT toute expérience des semaines 9 à 11)
+
+Ce protocole répond aux remarques de l'encadrante. Il est poussé et étiqueté `protocole-v1` avant le premier calcul : la date du commit sert de preuve.
+
+**Partitions.** Pour chaque catégorie et chaque graine (0, 1, 2), `experiments/manifestes.py` écrit le rôle de chaque image dans `results/manifestes/` : banque (80 % de train/good), calib_b2 et calib_b3 (deux moitiés distinctes des 20 % restants), test. Toutes les expériences lisent ces fichiers. Le test sert uniquement à l'évaluation.
+
+**Graines.** La graine change à la fois le découpage, le coreset et le tirage des augmentations de B1. Les résultats sont donnés en moyenne sur les 3 graines.
+
+**Intervalles et tests.** IC à 95 % par bootstrap apparié **par image originale** (1 000 tirages, stratifiés normales/défauts) : une image garde ensemble toutes ses lignes (éclairages, graines, méthodes). Comparaisons : test de Wilcoxon apparié sur le taux d'erreur de chaque image, correction de Holm, seuil p < 0,05 après correction. Si l'IC d'une différence contient 0, on écrit « pas de gain établi ».
+
+**Métriques toujours données ensemble.** Rappel, FPR, F1 et nombre de défauts manqués, avec leur IC. AUROC et AP en plus.
+
+**Règle de choix (inchangée).** La méthode proposée reste B2b + B3, choisie en semaine 7 sur la validation (sévérités 2 et 4). Les sévérités 1, 3 et 5 servent au test.
+
+**Localisation.** AU-PRO jusqu'à 30 % de FPR et AUROC pixel. Cartes : distances des patchs agrandies à 224 × 224, flou gaussien σ = 4, masques recadrés comme les images. Conditions fixées : référence + sévérité 3 des 5 éclairages. Méthodes : vanilla, B2b, B1 + B2b.
+
+**Courbe en n.** B3 avec n ∈ {1, 5, 9, 19, maximum disponible} images de calib_b3 (21 bottle, 28 carpet, 39 hazelnut), 50 tirages, α = 5 % et α = 10 %. On s'arrête au maximum disponible : on ne retire aucune image de la banque, pour ne pas changer les résultats des semaines 1 à 8. B2a avec k ∈ {1, 5, 10, toutes les images de calib_b2}.
+
+**Ablations (graine 0).** Couches (layer2, layer3, les deux) ; coreset 1 %, 10 %, 25 % avec et sans B1 à budget égal ; familles de B1 une à une ; variante de B2 (a, b, c).
+
+**QR6.** Deux décalages non photométriques ajoutés à part (`AUTRES` dans `src/decalages.py`) : flou et perspective, sévérités 1, 3, 5.
+
+**Modèle de comparaison.** STFPM (étudiant-enseignant, ResNet-18, 100 époques), mêmes images, mêmes éclairages, mêmes seuils (source et B3). EfficientAD demande un jeu d'images ImageNet en plus et un entraînement long : STFPM est de la même famille et tient dans le temps du projet. Comparaison aussi à rappel comparable (FPR quand le rappel atteint 95 %).
+
+**Validation externe.** MVTec AD 2, partie `test_public` (avec étiquettes), regardée une seule fois : banque de 200 images de train/good au plus, seuil conforme sur validation/good, vanilla et B2b sans aucun réglage. Les parties privées (éclairages changeants) ne sont notées que par le serveur de MVTec : non utilisées.
+
+**Alerte de dérive.** Fenêtre de 20 images, dérive de layer3 (même mesure que QR1). Seuil choisi sur les sévérités 2 et 4, testé sur 1, 3, 5.
+
+## Prédictions semaines 9 à 11 (26/12/2026, écrites AVANT les calculs)
+
+- **P1 (3 graines).** B2b + B3 bat vanilla en F1 et en FPR, avec un IC de la différence qui exclut 0 (F1 : + 3 points au moins). L'écart-type du F1 entre graines reste sous 1 point.
+- **P2 (remarque de l'encadrante).** B1 + B2b + B3 contre B2b + B3 : l'IC de la différence de F1 contient 0, donc pas de gain établi.
+- **P3 (rappel).** La baisse des fausses alarmes ne cache pas une forte hausse des défauts manqués : le rappel de B2b + B3 reste à 3 points au plus sous celui de vanilla au seuil source.
+- **P4 (AU-PRO).** Vanilla sans décalage : AU-PRO ≥ 0,90 sur les 3 catégories. Sous décalage, B2b ne baisse pas l'AU-PRO de plus de 1 point et l'améliore sous ombrage.
+- **P5 (couches).** layer2 + layer3 est le meilleur choix ; layer2 seule est la moins robuste aux décalages.
+- **P6 (coreset).** 1 % perd moins de 1 point d'AUROC par rapport à 10 % ; 25 % n'apporte rien. B1 aide davantage avec la petite banque (1 %).
+- **P7 (familles de B1).** L'ombrage porte l'essentiel du gain de B1.
+- **P8 (variante de B2).** Classement inchangé avec IC : B2b ≥ B2a > B2c.
+- **P9 (courbe en n).** Pour B2b + B3 (moyenne des 3 catégories) : à α = 10 %, 9 images donnent un FPR ≤ 15 % ; à α = 5 %, il faut au moins 19 images, et au-delà le FPR moyen reste proche de α et sa variance baisse. Pour vanilla + B3, carpet restera au-dessus de α quel que soit n (échangeabilité non respectée, test KS de la semaine 8).
+- **P10 (QR6).** Sous flou et perspective, B2b n'améliore pas l'AUROC (écart ≤ 0,5 point) ; B3 recalibre quand même le seuil.
+- **P11 (alerte).** En moyenne sur les 5 éclairages et les 3 catégories : détection ≥ 90 % des fenêtres aux sévérités 3 et 5, ≤ 10 % de fausses alertes sans décalage, détection plus faible à la sévérité 1.
+- **P12 (STFPM).** AUROC sans décalage plus basse que PatchCore, et chute plus forte sous décalage. Son FPR au seuil source explose aussi ; B3 l'aide.
+- **P13 (QR5).** B2b ajoute moins de 10 % de latence ; B3 ne change rien à la latence ; B1 a la même latence et la même mémoire (banque de même taille).
+- **P14 (MVTec AD 2).** AUROC sur test_public plus basse que sur MVTec AD (< 0,90).

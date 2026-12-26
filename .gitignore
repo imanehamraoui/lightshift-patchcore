@@ -31,3 +31,8 @@ desktop.ini
 results/cache_scores/
 results/b2_scores_images/
 .pytest_cache/
+
+# Semaines 9-14 : caches de calcul et modeles (Release GitHub ou Drive)
+cache/
+modeles/
+mlruns/
