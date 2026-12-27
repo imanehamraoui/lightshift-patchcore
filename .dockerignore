@@ -1,0 +1,23 @@
+# Ce qui n'entre pas dans l'image (images, banques, caches, historique Git)
+.git
+.github
+data/
+modeles/
+cache/
+mlruns/
+notebooks/
+docs/
+experiments/
+tests/
+**/__pycache__
+**/*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.npz
+*.zip
+*.tar.xz
+results/cache_scores/
+results/b2_scores_images/
+.env
