@@ -63,6 +63,11 @@ const COLONNES_MESURES = [
 const estNotre = (x) => (x.configuration === NOTRE ? "nous" : "");
 
 // blocs qui apparaissent quand leur CSV arrive dans le depot
+const COLONNES_TEMPS = [
+  ["Pièce", (x) => NOMS_CATEGORIE[x.categorie] || x.categorie], ["Méthode", (x) => NOMS_METHODE[x.methode] || x.methode, "texte"],
+  ["Temps médian", (x) => nombre(x.latence_mediane_ms, 1) + " ms"], ["95 % des images sous", (x) => nombre(x.latence_p95_ms, 1) + " ms"],
+  ["Écart avec PatchCore", (x) => (x.methode === "vanilla" ? "référence" : nombre(x.ecart_pct, 1) + " %")],
+  ["Intervalle", (x) => (x.methode === "vanilla" ? "" : `${nombre(x.ic_bas_pct, 1)} à ${nombre(x.ic_haut_pct, 1)} %`)]];
 const SUITES = [
   ["s9/tableau_principal.csv", "L'apport de chaque étape", "Les fausses alarmes se lisent toujours avec les défauts trouvés.",
     [["Méthode", (x) => NOMS_CONFIG[x.configuration]], ...COLONNES_MESURES], estNotre],
@@ -89,11 +94,8 @@ const SUITES = [
     ["Pièce", (x) => NOMS_CATEGORIE[x.categorie] || x.categorie], ["Éclairage", (x) => condition(x.decalage, x.severite), "texte"],
     ["Méthode", (x) => NOMS_METHODE[x.methode] || x.methode, "texte"], ["AU-PRO", (x) => nombre(x.au_pro, 3)],
     ["Intervalle", (x) => `${nombre(x.au_pro_ic_bas, 3)} à ${nombre(x.au_pro_ic_haut, 3)}`], ["AUROC pixel", (x) => nombre(x.auroc_pixel, 3)]]],
-  ["systeme/qr5_alterne_cuda.csv", "Temps par image", "Une image à la fois, 100 passages, méthodes mesurées en alternance.", [
-    ["Pièce", (x) => NOMS_CATEGORIE[x.categorie] || x.categorie], ["Méthode", (x) => NOMS_METHODE[x.methode] || x.methode, "texte"],
-    ["Temps médian", (x) => nombre(x.latence_mediane_ms, 1) + " ms"],
-    ["Écart avec PatchCore", (x) => (x.methode === "vanilla" ? "référence" : nombre(x.ecart_pct, 1) + " %")],
-    ["Intervalle", (x) => (x.methode === "vanilla" ? "" : `${nombre(x.ic_bas_pct, 1)} à ${nombre(x.ic_haut_pct, 1)} %`)]]],
+  ["systeme/qr5_alterne_cuda.csv", "Temps par image, avec carte graphique", "Tesla T4. Une image à la fois, 100 passages, méthodes mesurées en alternance.", COLONNES_TEMPS],
+  ["systeme/qr5_alterne_cpu.csv", "Temps par image, sans carte graphique", "Ordinateur portable, AMD Ryzen 5 5625U. Une image à la fois, 100 passages, méthodes mesurées en alternance.", COLONNES_TEMPS],
 ];
 
 ouvertures.resultats = async () => {
