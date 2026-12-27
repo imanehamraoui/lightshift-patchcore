@@ -1,5 +1,6 @@
-# I8 : lancement en une commande :  docker compose up --build
-# Puis ouvrir http://localhost:8000 (interface) ou http://localhost:8000/docs (API).
+# I8 + I9 : lancement en une commande :  docker compose up --build
+#   http://localhost:8000 : interface et API (http://localhost:8000/docs)
+#   http://localhost:5000 : MLflow (tableaux des deux lots, ranges a chaque lancement)
 services:
   api:
     build: .
@@ -16,5 +17,21 @@ services:
       - modeles:/app/modeles
     restart: unless-stopped
 
+  mlflow:
+    # meme version que celle testee pour experiments/journaliser_mlflow.py (I9)
+    image: ghcr.io/mlflow/mlflow:v3.19.0
+    container_name: lightshift-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./results:/app/results:ro
+      - ./experiments/journaliser_mlflow.py:/app/experiments/journaliser_mlflow.py:ro
+      - mlruns:/mlruns
+    command: >
+      sh -c "python /app/experiments/journaliser_mlflow.py --resultats /app/results --mlruns /mlruns --reinitialiser
+      && mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlruns/mlflow.db"
+    restart: unless-stopped
+
 volumes:
   modeles:
+  mlruns:
