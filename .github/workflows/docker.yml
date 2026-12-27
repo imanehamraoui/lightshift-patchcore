@@ -44,3 +44,30 @@ jobs:
       - name: Taille de l'image
         if: always()
         run: docker image ls lightshift-patchcore:ci
+
+  mlflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Demarrage du service MLflow (docker compose)
+        run: docker compose up -d mlflow
+
+      - name: Attente de MLflow (3 minutes au plus)
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fs http://localhost:5000/health > /dev/null; then echo "pret apres $((i * 2)) s"; exit 0; fi
+            sleep 2
+          done
+          echo "MLflow ne repond pas"; docker compose logs mlflow; exit 1
+
+      - name: Verification des experiences
+        run: |
+          curl -fs -X POST http://localhost:5000/api/2.0/mlflow/experiments/search \
+            -H "Content-Type: application/json" -d '{"max_results": 200}' \
+            | python3 -c "import json,sys; e=[x['name'] for x in json.load(sys.stdin)['experiments']]; print(len(e), 'experiences :', e); assert 'I2 tableau principal' in e and len(e) >= 18"
+          echo "TOUT EST BON"
+
+      - name: Journal de MLflow (en cas d'echec)
+        if: failure()
+        run: docker compose logs mlflow
