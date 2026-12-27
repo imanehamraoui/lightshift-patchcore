@@ -33,8 +33,13 @@ Arrêter avec `Ctrl + C`, ou `docker compose down` depuis un autre terminal.
   construction : le conteneur démarre ensuite sans Internet).
 - **Premier appel d'une catégorie** (par exemple une prédiction sur une bouteille) : la banque
   mémoire de PatchCore est construite à partir des images de `data/MVTecAD` et du manifeste de
-  la graine 0 (quelques minutes sur CPU), puis enregistrée dans le volume Docker `modeles`.
-  Les lancements suivants la relisent en quelques secondes.
+  la graine 0, puis enregistrée dans le volume Docker `modeles`. **Sur CPU, c'est long : plus de
+  30 minutes par catégorie** sur un portable (AMD Ryzen 5 5625U). Les lancements suivants la
+  relisent en quelques secondes.
+- **Pour éviter cette attente** : copier les banques déjà calculées sur GPU
+  (`bottle_graine0.pt`, `carpet_graine0.pt`, `hazelnut_graine0.pt` ; Release GitHub du dépôt,
+  en cours d'ajout) dans le volume `modeles`, le conteneur étant lancé, par exemple :
+  `docker compose cp bottle_graine0.pt api:/app/modeles/`.
 
 ## MLflow (service `mlflow`, I9)
 
@@ -77,9 +82,12 @@ surveillance ne peuvent pas calculer de score.
   d'accueil, `/categories`, `/resultats` et que le conteneur ne tourne pas en administrateur ;
 - lance le service `mlflow` et vérifie qu'il répond et contient les expériences attendues.
 
-Essai sur un poste réel, avec les images MVTec AD montées (Maroua, 27/12/2026) : l'image se
-construit et l'application s'ouvre avec les images ; la banque se construit dans le conteneur au
-premier appel. *Résultat de la première prédiction : à confirmer.*
+Essai sur un poste réel, avec les images MVTec AD montées (Maroua, 27/12/2026, AMD Ryzen 5 5625U) :
+l'image se construit et l'application s'ouvre avec les images. Première prédiction réussie dans le
+conteneur : `bottle/test/broken_large/000.png` est rejetée par vanilla et par la méthode proposée.
+La banque de bottle, calculée auparavant sur GPU, a été copiée dans le volume `modeles`, puis relue
+après un redémarrage. La construction de la banque sur CPU a été arrêtée après plus de 30 minutes,
+sans être terminée.
 
 ## Choix
 
