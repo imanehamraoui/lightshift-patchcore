@@ -3,6 +3,7 @@
 const NOMS_CONFIG = {
   "vanilla": "PatchCore seul", "vanilla + B3": "Seuil recalibré seul (B3)", "B2b": "Alignement seul (B2b)",
   "B2b + B3": "Notre méthode (B2b + B3)", "B1": "Banque augmentée (B1)", "B1 + B3": "B1 + B3", "B1 + B2b + B3": "B1 + B2b + B3",
+  "STFPM": "STFPM seul", "STFPM + B3": "STFPM, seuil recalibré", "AdaBN + B3": "AdaBN, 1re version", "AdaBN complet + B3": "AdaBN corrigé",
 };
 const NOTRE = "B2b + B3";
 const PORTEE = "3 graines, moitié du test réservée aux résultats finaux, forces 1, 3 et 5, intervalles à 95 %.";
@@ -11,7 +12,14 @@ const ENONCES = {
   P3: "Notre méthode trouve au moins 95 % des défauts", P15: "La méthode tient sur la grille",
 };
 const intervalle = (x, cle, f) => `${f(x[cle])}  (${f(x[cle + "_ic_bas"])} à ${f(x[cle + "_ic_haut"])})`;
-const PLANCHE = "qr3_qr6/planche_echecs.png";
+const NOMS_AD2 = { fruit_jelly: "Gelée de fruits", sheet_metal: "Tôle" };
+const LUMIERES_AD2 = { tous: "Toutes", regular: "Normale", overexposed: "Surexposée", underexposed: "Sous-exposée", shift_1: "Décalée 1", shift_2: "Décalée 2", shift_3: "Décalée 3" };
+// images ajoutees en bas de page : fichier, titre, texte, description
+const FIGURES = [
+  ["mvtec_ad2/figure_fruit_jelly.png", "La même gelée de fruits sous quatre lumières", "Photos réelles de MVTec AD 2, avec un défaut. Les scores changent peu.", "Gelée de fruits sous quatre lumières"],
+  ["mvtec_ad2/figure_sheet_metal.png", "La même tôle sous six lumières", "Photos réelles de MVTec AD 2, avec un défaut.", "Tôle sous six lumières"],
+  ["qr3_qr6/planche_echecs.png", "Là où la méthode échoue", "Les pièces le plus souvent mal jugées, toutes lumières et toutes graines confondues.", "Planche des images les plus souvent mal jugées"],
+];
 let resultatsCharges = false;
 
 function element(nom, texte, classe) {
@@ -66,6 +74,15 @@ const SUITES = [
   ["qr3_qr6/qr3_par_eclairage.csv", "Lumière par lumière", "PatchCore seul contre notre méthode.",
     [["Lumière", (x) => NOMS_ECLAIRAGE[x.decalage] || "Toutes"], ["Méthode", (x) => NOMS_CONFIG[x.configuration], "texte"], ...COLONNES_MESURES], estNotre,
     (x) => ["vanilla", NOTRE].includes(x.configuration)],
+  ["baselines/stfpm_tableau.csv", "Face à une autre méthode : STFPM", "Mêmes images et même réglage du seuil. Nos chiffres diffèrent un peu du premier tableau, car l'ombre simulée dépend du dossier des images.",
+    [["Méthode", (x) => NOMS_CONFIG[x.configuration]], ...COLONNES_MESURES], estNotre, (x) => x.categorie === "toutes"],
+  ["baselines/comparaison_adabn.csv", "Face à une autre adaptation : AdaBN", "La version corrigée a été décidée après avoir vu le premier résultat. Les deux sont montrées.",
+    [["Méthode", (x) => NOMS_CONFIG[x.methode]], ["Fausses alarmes", (x) => pourcent(x.fpr)], ["Défauts trouvés", (x) => pourcent(x.rappel)], ["F1", (x) => nombre(x.f1, 3)],
+      ["Écart de F1 avec notre méthode", (x) => intervalle({ d: x.f1_diff, d_ic_bas: x.f1_diff_ic_bas, d_ic_haut: x.f1_diff_ic_haut }, "d", (v) => nombre(v, 3))]],
+    null, (x) => x.categorie === "toutes"],
+  ["mvtec_ad2/resultats.csv", "De vraies photos sous plusieurs lumières : MVTec AD 2", "Seuil réglé une seule fois, sous la lumière normale. Les deux méthodes manquent beaucoup de défauts, même sous la lumière normale. Très peu de pièces normales par lumière (4 ou 5).",
+    [["Pièce", (x) => NOMS_AD2[x.categorie]], ["Lumière", (x) => LUMIERES_AD2[x.eclairage] || x.eclairage, "texte"], ["Méthode", (x) => NOMS_CONFIG[x.methode], "texte"],
+      ["Fausses alarmes", (x) => pourcent(x.fpr)], ["Défauts trouvés", (x) => pourcent(x.rappel)], ["AUROC", (x) => nombre(x.auroc, 3)]], null],
   ["s9/verdicts.csv", "Nos prédictions, écrites avant les calculs", "Une prédiction réfutée reste affichée telle quelle.",
     [["Prédiction", (x) => `${x.prediction}. ${ENONCES[x.prediction] || x.enonce}`], ["Verdict", (x) => (x.verdict === "confirmee" || x.confirmee === "confirmee" ? "confirmée" : "réfutée"), "texte"]]],
   ["localisation/localisation.csv", "Localisation des défauts", "AU-PRO jusqu'à 30 % de fausses alarmes, moyenne de 3 graines, intervalle à 95 %.", [
@@ -91,11 +108,11 @@ ouvertures.resultats = async () => {
       const lignes = await appel("/resultats/" + f);
       ajouterBloc(titre, texte, colonnes, garder ? lignes.filter(garder) : lignes, `Source : results/${f}`, classe);
     }
-    if (fichiers.includes(PLANCHE)) {
+    for (const [f, titre, texte, description] of FIGURES) {
+      if (!fichiers.includes(f)) continue;
       const d = element("div", "", "carte bloc"), i = new Image();
-      i.src = "/resultats/" + PLANCHE; i.alt = "Planche des images les plus souvent mal jugées"; i.className = "planche-echecs";
-      d.append(element("h2", "Là où la méthode échoue"), element("p", "Les pièces le plus souvent mal jugées, toutes lumières et toutes graines confondues."), i,
-        element("p", "Source : results/" + PLANCHE, "source"));
+      i.src = "/resultats/" + f; i.alt = description; i.className = "planche-echecs";
+      d.append(element("h2", titre), element("p", texte), i, element("p", "Source : results/" + f, "source"));
       $("r-suite").append(d);
     }
     const csv = fichiers.filter((f) => f.endsWith(".csv") && !f.startsWith("manifestes/"));
