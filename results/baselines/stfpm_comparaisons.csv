@@ -1,0 +1,5 @@
+comparaison,f1_diff,f1_diff_ic_bas,f1_diff_ic_haut,fpr_diff,fpr_diff_ic_bas,fpr_diff_ic_haut,rappel_diff,rappel_diff_ic_bas,rappel_diff_ic_haut,auroc_diff,auroc_diff_ic_bas,auroc_diff_ic_haut
+STFPM + B3 contre B2b + B3,-0.1111,-0.1305,-0.0948,0.0315,0.0039,0.0606,-0.1312,-0.1532,-0.108,-0.0689,-0.0827,-0.0573
+STFPM + B3 contre vanilla + B3,-0.1065,-0.124,-0.09,-0.0239,-0.0715,0.0239,-0.1389,-0.1593,-0.1191,-0.0609,-0.0751,-0.0473
+effet de B3 sur STFPM,0.0638,0.0469,0.0808,-0.3442,-0.3582,-0.332,-0.0094,-0.028,0.0086,0.0,0.0,0.0
+STFPM contre vanilla,-0.163,-0.1835,-0.1449,0.0932,0.0539,0.1316,-0.1703,-0.1877,-0.1523,-0.0609,-0.0751,-0.0473
