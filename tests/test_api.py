@@ -166,3 +166,10 @@ def test_contour_du_defaut(client, tmp_path):
     a = np.asarray(Image.open(io.BytesIO(client.get("/contour?chemin=bottle/test/casse/000.png").content)))[..., 3]
     assert a.max() == 255 and a[0, 0] == 0 and a[336, 336] == 0      # un trait, pas une tache
     assert client.get("/contour?chemin=bottle/test/good/000.png").status_code == 404
+
+
+def test_surveillance_avec_avertissement(client, tmp_path):
+    # une alerte non fiable (grid) n'est pas declenchee, et le message est renvoye
+    (tmp_path / "seuil.json").write_text('{"fenetre": 20, "seuils": {"bottle": 0.5}, "avertissements": {"bottle": "non fiable"}}')
+    d = client.post("/surveillance", data={"categorie": "bottle", "changement": 30, "n_images": 50}).json()
+    assert d["avertissement"] == "non fiable" and d["image_alerte"] is None

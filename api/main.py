@@ -340,14 +340,16 @@ def surveillance(categorie: str = Form(...), eclairage: str = Form("ombrage"), n
     stats = {k: np.concatenate([avant[k], apres[k]]) for k in avant}
     derives = det.derive_fenetres(stats, fenetre)
     alerte = None
-    if seuil is not None:
+    if seuil is not None and not ((seuil_alerte()[0] or {}).get("avertissements") or {}).get(categorie):
         dessus = [i + fenetre for i, d in enumerate(derives) if d > seuil]
         alerte = dessus[0] if dessus else None
     _mesurer("surveillance", debut)
     if alerte is not None:
         _compteurs["alertes"] += 1
+    # une categorie dont l'alerte n'est pas fiable porte un avertissement : pas d'alerte affichee
+    avertissement = ((seuil_alerte()[0] or {}).get("avertissements") or {}).get(categorie)
     return {"categorie": categorie, "eclairage": eclairage, "niveau": niveau, "changement": changement,
-            "fenetre": fenetre, "image_fin_fenetre": list(range(fenetre, n_images + 1)),
+            "avertissement": avertissement, "fenetre": fenetre, "image_fin_fenetre": list(range(fenetre, n_images + 1)),
             "images": [os.path.relpath(c, DONNEES).replace("\\", "/") for c in flux],
             "derive": [float(d) for d in derives], "seuil_alerte": seuil, "image_alerte": alerte,
             "delai": (alerte - changement) if alerte is not None and alerte >= changement else None,
