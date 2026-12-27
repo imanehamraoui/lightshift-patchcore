@@ -1,0 +1,46 @@
+name: docker
+
+# Construit l'image et verifie que le conteneur demarre et repond (sans les images MVTec AD).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  construire-et-tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construction de l'image
+        run: docker build -t lightshift-patchcore:ci .
+
+      - name: Demarrage du conteneur
+        run: docker run -d --name lightshift -p 8000:8000 lightshift-patchcore:ci
+
+      - name: Attente de /health (2 minutes au plus)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:8000/health; then echo; echo "pret apres $((i * 2)) s"; exit 0; fi
+            sleep 2
+          done
+          echo "le conteneur ne repond pas"; docker logs lightshift; exit 1
+
+      - name: Verification des routes
+        run: |
+          set -e
+          curl -fs http://localhost:8000/health | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['statut']=='ok', d; print(d)"
+          curl -fs http://localhost:8000/ | grep -q "<title>LightShift-PatchCore</title>"
+          curl -fs http://localhost:8000/categories | python3 -c "import json,sys; d=json.load(sys.stdin); assert len(d)==3, d; print(d)"
+          curl -fs http://localhost:8000/resultats | python3 -c "import json,sys; d=json.load(sys.stdin); assert 's9/tableau_principal.csv' in d, d[:5]; print(len(d), 'tableaux')"
+          curl -fs "http://localhost:8000/resultats/s9/verdicts.csv" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d)"
+          docker inspect --format '{{.Config.User}}' lightshift | grep -q lightshift
+          echo "TOUT EST BON"
+
+      - name: Journal du conteneur (en cas d'echec)
+        if: failure()
+        run: docker logs lightshift
+
+      - name: Taille de l'image
+        if: always()
+        run: docker image ls lightshift-patchcore:ci
