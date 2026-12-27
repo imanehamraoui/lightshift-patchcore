@@ -1,0 +1,5 @@
+prediction,mesure,confirmee
+P5,"AUROC L2+L3 0.989, L2 0.963, L3 0.992 ; FPR source L2 0.470, L3 0.409",False
+P6,"AUROC vanilla 1 % 0.987, 10 % 0.989, 25 % 0.989 (ecart 0.002) ; gain B1 1 % +0.005, 10 % +0.005, 25 % +0.004",True
+P7,"FPR source vanilla 0.397, B1 0.233 ; par famille gamma 0.361, luminosite 0.330, contraste 0.304, temperature 0.320, ombrage 0.304",False
+P8,AUROC B2b - B2a +0.0046 [-0.0010 ; +0.0139] ; B2a - B2c +0.0348 [-0.0002 ; +0.1011],False
