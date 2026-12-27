@@ -38,7 +38,7 @@ hazelnut 313 / 39 / 39, 54 + 56 ; grid 212 / 26 / 26, 37 + 41. Les graines 1 et 
 découpage banque / calibration et le coreset, pas les plis du test.
 
 Conséquence importante, visible dans les résultats : avec α = 5 %, le seuil conforme est le
-k-ième plus grand score de calibration, k = ⌈(n + 1)(1 − α)⌉. Pour n = 21 (bottle) et n = 28
+k-ième plus petit score de calibration, k = ⌈(n + 1)(1 − α)⌉. Pour n = 21 (bottle) et n = 28
 (carpet), k = n : **le seuil est le maximum de la calibration**, et une seule image atypique
 (`bottle/train/good/141.png`, graine 2) suffit à le fixer trop haut (I2, I6).
 
@@ -73,7 +73,7 @@ Deux décalages **non photométriques** servent de contrôle (QR6) : flou gaussi
 | Article | Heckler-Kram et al., « The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection », IJCV 2026 (arXiv:2503.21622, 2025) |
 | Licence | Creative Commons BY-NC-SA 4.0 |
 | Contenu | 8 catégories, plus de 8 000 images haute résolution (environ 30 Go) ; scénarios de test avec **changements d'éclairage réels** |
-| Évaluation | Les vérités terrain des parties `test_private` et `test_private_mixed` restent sur le serveur de MVTec (<https://benchmark.mvtec.com>) ; nous n'utilisons que `test_public`, qui a ses étiquettes et contient chaque éclairage |
+| Évaluation | Les vérités terrain des parties `test_private` et `test_private_mixed` restent sur le serveur de MVTec (<https://benchmark.mvtec.com>) ; nous n'utilisons que `test_public`, qui a ses étiquettes et contient chaque éclairage. **Écart au protocole :** les 2 envois au serveur prévus (cartes de segmentation des parties privées) n'ont pas été faits à ce jour, faute de temps ; P14 n'est donc évaluée que sur `test_public` |
 
 ### Catégories utilisées
 
@@ -99,7 +99,7 @@ Deux décalages **non photométriques** servent de contrôle (QR6) : flou gaussi
 - **Ne contient pas** : les images elles-mêmes, ni les poids des modèles (WideResNet-50 est
   téléchargé depuis torchvision ; les banques sont recalculées).
 - Pour reproduire : télécharger MVTec AD et MVTec AD 2 depuis les pages officielles, puis suivre
-  `REPRODUCTION.md`.
+  `REPRODUCTION.md` (écrit par Maroua, M8).
 
 ## Références
 
