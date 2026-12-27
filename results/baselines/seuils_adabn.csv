@@ -1,0 +1,577 @@
+methode,categorie,graine,decalage,severite,n,mediane,seuil,rapport
+AdaBN,bottle,0,contraste,1,21,46.66,51.403,1.102
+AdaBN,bottle,0,contraste,3,21,46.307,52.77,1.14
+AdaBN,bottle,0,contraste,5,21,44.532,54.26,1.218
+AdaBN,bottle,0,gamma,1,21,46.052,52.548,1.141
+AdaBN,bottle,0,gamma,3,21,44.872,48.715,1.086
+AdaBN,bottle,0,gamma,5,21,42.898,51.934,1.211
+AdaBN,bottle,0,luminosite,1,21,46.16,53.654,1.162
+AdaBN,bottle,0,luminosite,3,21,44.837,52.96,1.181
+AdaBN,bottle,0,luminosite,5,21,29.287,37.057,1.265
+AdaBN,bottle,0,ombrage,1,21,42.936,152.799,3.559
+AdaBN,bottle,0,ombrage,3,21,30.773,1173.459,38.133
+AdaBN,bottle,0,ombrage,5,21,42.154,3100.853,73.56
+AdaBN,bottle,0,reference,0,21,46.344,52.681,1.137
+AdaBN,bottle,0,temperature,1,21,45.995,53.331,1.159
+AdaBN,bottle,0,temperature,3,21,45.71,54.065,1.183
+AdaBN,bottle,0,temperature,5,21,45.323,54.862,1.21
+AdaBN,bottle,1,contraste,1,21,46.598,48.357,1.038
+AdaBN,bottle,1,contraste,3,21,45.765,71.331,1.559
+AdaBN,bottle,1,contraste,5,21,46.526,88.071,1.893
+AdaBN,bottle,1,gamma,1,21,46.662,48.872,1.047
+AdaBN,bottle,1,gamma,3,21,45.821,49.488,1.08
+AdaBN,bottle,1,gamma,5,21,43.65,51.656,1.183
+AdaBN,bottle,1,luminosite,1,21,46.76,49.118,1.05
+AdaBN,bottle,1,luminosite,3,21,43.961,49.359,1.123
+AdaBN,bottle,1,luminosite,5,21,37.985,4987.615,131.305
+AdaBN,bottle,1,ombrage,1,21,47.183,105.175,2.229
+AdaBN,bottle,1,ombrage,3,21,48.404,180.749,3.734
+AdaBN,bottle,1,ombrage,5,21,36.773,86.156,2.343
+AdaBN,bottle,1,reference,0,21,46.931,49.576,1.056
+AdaBN,bottle,1,temperature,1,21,46.388,48.947,1.055
+AdaBN,bottle,1,temperature,3,21,46.15,48.813,1.058
+AdaBN,bottle,1,temperature,5,21,46.004,49.875,1.084
+AdaBN,bottle,2,contraste,1,21,47.405,51.386,1.084
+AdaBN,bottle,2,contraste,3,21,47.61,64.873,1.363
+AdaBN,bottle,2,contraste,5,21,47.103,88.488,1.879
+AdaBN,bottle,2,gamma,1,21,46.712,51.114,1.094
+AdaBN,bottle,2,gamma,3,21,44.889,48.507,1.081
+AdaBN,bottle,2,gamma,5,21,42.832,46.461,1.085
+AdaBN,bottle,2,luminosite,1,21,46.672,50.783,1.088
+AdaBN,bottle,2,luminosite,3,21,41.782,43.991,1.053
+AdaBN,bottle,2,luminosite,5,21,31.841,52.261,1.641
+AdaBN,bottle,2,ombrage,1,21,48.154,73.067,1.517
+AdaBN,bottle,2,ombrage,3,21,46.787,70.8,1.513
+AdaBN,bottle,2,ombrage,5,21,33.652,86.282,2.564
+AdaBN,bottle,2,reference,0,21,46.729,50.486,1.08
+AdaBN,bottle,2,temperature,1,21,46.176,50.762,1.099
+AdaBN,bottle,2,temperature,3,21,46.305,54.406,1.175
+AdaBN,bottle,2,temperature,5,21,45.733,56.354,1.232
+AdaBN,carpet,0,contraste,1,28,27.005,56.253,2.083
+AdaBN,carpet,0,contraste,3,28,27.23,43.706,1.605
+AdaBN,carpet,0,contraste,5,28,27.176,80.781,2.973
+AdaBN,carpet,0,gamma,1,28,27.167,142.342,5.239
+AdaBN,carpet,0,gamma,3,28,27.843,584.95,21.009
+AdaBN,carpet,0,gamma,5,28,28.912,314.401,10.875
+AdaBN,carpet,0,luminosite,1,28,27.189,78.632,2.892
+AdaBN,carpet,0,luminosite,3,28,27.853,366.225,13.149
+AdaBN,carpet,0,luminosite,5,28,28.794,315.05,10.942
+AdaBN,carpet,0,ombrage,1,28,27.864,230.173,8.261
+AdaBN,carpet,0,ombrage,3,28,27.96,125.687,4.495
+AdaBN,carpet,0,ombrage,5,28,30.958,115.981,3.746
+AdaBN,carpet,0,reference,0,28,27.106,75.265,2.777
+AdaBN,carpet,0,temperature,1,28,27.212,77.657,2.854
+AdaBN,carpet,0,temperature,3,28,27.308,93.896,3.438
+AdaBN,carpet,0,temperature,5,28,27.1,109.554,4.043
+AdaBN,carpet,1,contraste,1,28,27.558,561.534,20.376
+AdaBN,carpet,1,contraste,3,28,27.284,676.956,24.811
+AdaBN,carpet,1,contraste,5,28,27.638,603.185,21.825
+AdaBN,carpet,1,gamma,1,28,27.228,626.391,23.005
+AdaBN,carpet,1,gamma,3,28,27.524,530.649,19.279
+AdaBN,carpet,1,gamma,5,28,39.947,261.38,6.543
+AdaBN,carpet,1,luminosite,1,28,27.633,491.377,17.782
+AdaBN,carpet,1,luminosite,3,28,27.823,240.952,8.66
+AdaBN,carpet,1,luminosite,5,28,36.643,157.791,4.306
+AdaBN,carpet,1,ombrage,1,28,27.747,749.275,27.004
+AdaBN,carpet,1,ombrage,3,28,29.976,1174.242,39.173
+AdaBN,carpet,1,ombrage,5,28,50.941,392.821,7.711
+AdaBN,carpet,1,reference,0,28,27.656,481.938,17.426
+AdaBN,carpet,1,temperature,1,28,27.466,494.963,18.021
+AdaBN,carpet,1,temperature,3,28,27.332,505.14,18.481
+AdaBN,carpet,1,temperature,5,28,27.35,553.325,20.231
+AdaBN,carpet,2,contraste,1,28,26.446,169.471,6.408
+AdaBN,carpet,2,contraste,3,28,26.866,220.101,8.192
+AdaBN,carpet,2,contraste,5,28,26.927,156.812,5.824
+AdaBN,carpet,2,gamma,1,28,26.936,68.696,2.55
+AdaBN,carpet,2,gamma,3,28,26.929,47.132,1.75
+AdaBN,carpet,2,gamma,5,28,29.127,130.846,4.492
+AdaBN,carpet,2,luminosite,1,28,26.592,138.908,5.224
+AdaBN,carpet,2,luminosite,3,28,26.807,29.06,1.084
+AdaBN,carpet,2,luminosite,5,28,31.35,174.068,5.552
+AdaBN,carpet,2,ombrage,1,28,27.047,110.737,4.094
+AdaBN,carpet,2,ombrage,3,28,28.658,208.084,7.261
+AdaBN,carpet,2,ombrage,5,28,30.391,189.883,6.248
+AdaBN,carpet,2,reference,0,28,26.703,146.944,5.503
+AdaBN,carpet,2,temperature,1,28,26.952,132.767,4.926
+AdaBN,carpet,2,temperature,3,28,26.988,109.861,4.071
+AdaBN,carpet,2,temperature,5,28,26.899,98.386,3.658
+AdaBN,hazelnut,0,contraste,1,39,31.425,99.588,3.169
+AdaBN,hazelnut,0,contraste,3,39,31.588,404.201,12.796
+AdaBN,hazelnut,0,contraste,5,39,29.639,1711.059,57.73
+AdaBN,hazelnut,0,gamma,1,39,31.339,162.45,5.184
+AdaBN,hazelnut,0,gamma,3,39,32.877,94.62,2.878
+AdaBN,hazelnut,0,gamma,5,39,33.235,60.671,1.826
+AdaBN,hazelnut,0,luminosite,1,39,30.587,193.317,6.32
+AdaBN,hazelnut,0,luminosite,3,39,31.246,133.621,4.276
+AdaBN,hazelnut,0,luminosite,5,39,29.526,73.204,2.479
+AdaBN,hazelnut,0,ombrage,1,39,31.59,74.082,2.345
+AdaBN,hazelnut,0,ombrage,3,39,32.805,93.213,2.841
+AdaBN,hazelnut,0,ombrage,5,39,38.285,80.395,2.1
+AdaBN,hazelnut,0,reference,0,39,30.683,187.714,6.118
+AdaBN,hazelnut,0,temperature,1,39,30.605,213.572,6.978
+AdaBN,hazelnut,0,temperature,3,39,30.678,271.58,8.853
+AdaBN,hazelnut,0,temperature,5,39,32.149,154.309,4.8
+AdaBN,hazelnut,1,contraste,1,39,30.759,150.391,4.889
+AdaBN,hazelnut,1,contraste,3,39,30.15,132.042,4.38
+AdaBN,hazelnut,1,contraste,5,39,29.954,75.192,2.51
+AdaBN,hazelnut,1,gamma,1,39,31.582,83.975,2.659
+AdaBN,hazelnut,1,gamma,3,39,33.443,101.375,3.031
+AdaBN,hazelnut,1,gamma,5,39,36.961,54.958,1.487
+AdaBN,hazelnut,1,luminosite,1,39,30.737,136.726,4.448
+AdaBN,hazelnut,1,luminosite,3,39,30.561,159.065,5.205
+AdaBN,hazelnut,1,luminosite,5,39,29.761,143.26,4.814
+AdaBN,hazelnut,1,ombrage,1,39,30.916,125.957,4.074
+AdaBN,hazelnut,1,ombrage,3,39,31.972,135.778,4.247
+AdaBN,hazelnut,1,ombrage,5,39,37.279,107.282,2.878
+AdaBN,hazelnut,1,reference,0,39,30.801,114.419,3.715
+AdaBN,hazelnut,1,temperature,1,39,30.843,130.842,4.242
+AdaBN,hazelnut,1,temperature,3,39,30.913,136.939,4.43
+AdaBN,hazelnut,1,temperature,5,39,31.149,115.18,3.698
+AdaBN,hazelnut,2,contraste,1,39,30.89,159.954,5.178
+AdaBN,hazelnut,2,contraste,3,39,30.8,73.058,2.372
+AdaBN,hazelnut,2,contraste,5,39,29.648,103.0,3.474
+AdaBN,hazelnut,2,gamma,1,39,32.131,227.666,7.086
+AdaBN,hazelnut,2,gamma,3,39,33.601,104.574,3.112
+AdaBN,hazelnut,2,gamma,5,39,34.514,49.765,1.442
+AdaBN,hazelnut,2,luminosite,1,39,31.131,211.008,6.778
+AdaBN,hazelnut,2,luminosite,3,39,30.152,261.765,8.682
+AdaBN,hazelnut,2,luminosite,5,39,29.413,167.54,5.696
+AdaBN,hazelnut,2,ombrage,1,39,31.009,182.528,5.886
+AdaBN,hazelnut,2,ombrage,3,39,31.993,100.458,3.14
+AdaBN,hazelnut,2,ombrage,5,39,36.975,91.454,2.473
+AdaBN,hazelnut,2,reference,0,39,31.056,235.643,7.588
+AdaBN,hazelnut,2,temperature,1,39,31.069,279.866,9.008
+AdaBN,hazelnut,2,temperature,3,39,31.171,314.459,10.088
+AdaBN,hazelnut,2,temperature,5,39,31.256,103.579,3.314
+AdaBN complet,bottle,0,contraste,1,21,17.685,20.395,1.153
+AdaBN complet,bottle,0,contraste,3,21,17.725,20.582,1.161
+AdaBN complet,bottle,0,contraste,5,21,18.405,21.388,1.162
+AdaBN complet,bottle,0,gamma,1,21,18.254,21.097,1.156
+AdaBN complet,bottle,0,gamma,3,21,19.412,22.683,1.169
+AdaBN complet,bottle,0,gamma,5,21,22.149,26.198,1.183
+AdaBN complet,bottle,0,luminosite,1,21,17.967,20.293,1.129
+AdaBN complet,bottle,0,luminosite,3,21,18.013,40.67,2.258
+AdaBN complet,bottle,0,luminosite,5,21,22.32,33.657,1.508
+AdaBN complet,bottle,0,ombrage,1,21,19.843,122.751,6.186
+AdaBN complet,bottle,0,ombrage,3,21,25.08,1152.533,45.954
+AdaBN complet,bottle,0,ombrage,5,21,25.588,3076.283,120.226
+AdaBN complet,bottle,0,reference,0,21,17.686,20.552,1.162
+AdaBN complet,bottle,0,temperature,1,21,18.039,20.473,1.135
+AdaBN complet,bottle,0,temperature,3,21,18.643,20.746,1.113
+AdaBN complet,bottle,0,temperature,5,21,19.492,21.707,1.114
+AdaBN complet,bottle,1,contraste,1,21,17.645,24.031,1.362
+AdaBN complet,bottle,1,contraste,3,21,17.646,32.39,1.836
+AdaBN complet,bottle,1,contraste,5,21,18.475,46.855,2.536
+AdaBN complet,bottle,1,gamma,1,21,17.862,25.554,1.431
+AdaBN complet,bottle,1,gamma,3,21,19.121,28.55,1.493
+AdaBN complet,bottle,1,gamma,5,21,22.11,32.71,1.479
+AdaBN complet,bottle,1,luminosite,1,21,17.421,23.994,1.377
+AdaBN complet,bottle,1,luminosite,3,21,18.213,41.84,2.297
+AdaBN complet,bottle,1,luminosite,5,21,17.924,4968.858,277.218
+AdaBN complet,bottle,1,ombrage,1,21,19.603,64.306,3.28
+AdaBN complet,bottle,1,ombrage,3,21,21.623,149.482,6.913
+AdaBN complet,bottle,1,ombrage,5,21,24.826,44.774,1.804
+AdaBN complet,bottle,1,reference,0,21,17.632,24.212,1.373
+AdaBN complet,bottle,1,temperature,1,21,17.432,24.708,1.417
+AdaBN complet,bottle,1,temperature,3,21,17.854,24.334,1.363
+AdaBN complet,bottle,1,temperature,5,21,18.677,24.544,1.314
+AdaBN complet,bottle,2,contraste,1,21,17.863,23.72,1.328
+AdaBN complet,bottle,2,contraste,3,21,18.035,24.354,1.35
+AdaBN complet,bottle,2,contraste,5,21,18.952,48.579,2.563
+AdaBN complet,bottle,2,gamma,1,21,18.14,25.497,1.406
+AdaBN complet,bottle,2,gamma,3,21,19.489,26.488,1.359
+AdaBN complet,bottle,2,gamma,5,21,21.753,27.339,1.257
+AdaBN complet,bottle,2,luminosite,1,21,17.678,23.084,1.306
+AdaBN complet,bottle,2,luminosite,3,21,18.342,29.061,1.584
+AdaBN complet,bottle,2,luminosite,5,21,18.221,50.484,2.771
+AdaBN complet,bottle,2,ombrage,1,21,18.422,24.286,1.318
+AdaBN complet,bottle,2,ombrage,3,21,23.25,29.617,1.274
+AdaBN complet,bottle,2,ombrage,5,21,28.454,85.101,2.991
+AdaBN complet,bottle,2,reference,0,21,17.771,23.443,1.319
+AdaBN complet,bottle,2,temperature,1,21,17.789,22.547,1.267
+AdaBN complet,bottle,2,temperature,3,21,18.406,23.21,1.261
+AdaBN complet,bottle,2,temperature,5,21,19.047,24.245,1.273
+AdaBN complet,carpet,0,contraste,1,28,20.138,22.329,1.109
+AdaBN complet,carpet,0,contraste,3,28,20.227,22.505,1.113
+AdaBN complet,carpet,0,contraste,5,28,20.48,28.642,1.398
+AdaBN complet,carpet,0,gamma,1,28,19.938,28.737,1.441
+AdaBN complet,carpet,0,gamma,3,28,20.687,128.441,6.209
+AdaBN complet,carpet,0,gamma,5,28,21.877,91.059,4.162
+AdaBN complet,carpet,0,luminosite,1,28,20.005,24.794,1.239
+AdaBN complet,carpet,0,luminosite,3,28,20.705,140.385,6.78
+AdaBN complet,carpet,0,luminosite,5,28,22.326,67.993,3.045
+AdaBN complet,carpet,0,ombrage,1,28,20.398,36.472,1.788
+AdaBN complet,carpet,0,ombrage,3,28,21.135,44.324,2.097
+AdaBN complet,carpet,0,ombrage,5,28,23.973,50.652,2.113
+AdaBN complet,carpet,0,reference,0,28,20.097,23.753,1.182
+AdaBN complet,carpet,0,temperature,1,28,20.056,23.231,1.158
+AdaBN complet,carpet,0,temperature,3,28,20.067,23.96,1.194
+AdaBN complet,carpet,0,temperature,5,28,20.003,24.976,1.249
+AdaBN complet,carpet,1,contraste,1,28,20.224,131.102,6.482
+AdaBN complet,carpet,1,contraste,3,28,20.369,170.366,8.364
+AdaBN complet,carpet,1,contraste,5,28,20.67,135.801,6.57
+AdaBN complet,carpet,1,gamma,1,28,19.99,109.555,5.481
+AdaBN complet,carpet,1,gamma,3,28,20.629,109.835,5.324
+AdaBN complet,carpet,1,gamma,5,28,26.428,92.194,3.489
+AdaBN complet,carpet,1,luminosite,1,28,20.126,97.323,4.836
+AdaBN complet,carpet,1,luminosite,3,28,20.316,49.194,2.421
+AdaBN complet,carpet,1,luminosite,5,28,22.894,52.784,2.306
+AdaBN complet,carpet,1,ombrage,1,28,20.387,170.581,8.367
+AdaBN complet,carpet,1,ombrage,3,28,21.779,263.271,12.088
+AdaBN complet,carpet,1,ombrage,5,28,34.711,174.072,5.015
+AdaBN complet,carpet,1,reference,0,28,20.374,115.074,5.648
+AdaBN complet,carpet,1,temperature,1,28,20.156,123.745,6.139
+AdaBN complet,carpet,1,temperature,3,28,20.465,120.226,5.875
+AdaBN complet,carpet,1,temperature,5,28,20.454,120.555,5.894
+AdaBN complet,carpet,2,contraste,1,28,19.643,35.633,1.814
+AdaBN complet,carpet,2,contraste,3,28,19.798,50.804,2.566
+AdaBN complet,carpet,2,contraste,5,28,20.102,37.072,1.844
+AdaBN complet,carpet,2,gamma,1,28,19.75,23.252,1.177
+AdaBN complet,carpet,2,gamma,3,28,20.058,24.838,1.238
+AdaBN complet,carpet,2,gamma,5,28,22.371,47.485,2.123
+AdaBN complet,carpet,2,luminosite,1,28,19.551,30.912,1.581
+AdaBN complet,carpet,2,luminosite,3,28,19.9,22.455,1.128
+AdaBN complet,carpet,2,luminosite,5,28,22.308,41.278,1.85
+AdaBN complet,carpet,2,ombrage,1,28,20.028,29.136,1.455
+AdaBN complet,carpet,2,ombrage,3,28,21.051,76.03,3.612
+AdaBN complet,carpet,2,ombrage,5,28,23.976,80.977,3.377
+AdaBN complet,carpet,2,reference,0,28,19.598,30.151,1.538
+AdaBN complet,carpet,2,temperature,1,28,19.644,29.001,1.476
+AdaBN complet,carpet,2,temperature,3,28,19.959,27.133,1.359
+AdaBN complet,carpet,2,temperature,5,28,19.97,26.676,1.336
+AdaBN complet,hazelnut,0,contraste,1,39,24.934,40.588,1.628
+AdaBN complet,hazelnut,0,contraste,3,39,25.709,185.322,7.209
+AdaBN complet,hazelnut,0,contraste,5,39,25.366,1222.629,48.199
+AdaBN complet,hazelnut,0,gamma,1,39,25.129,54.035,2.15
+AdaBN complet,hazelnut,0,gamma,3,39,26.2,42.593,1.626
+AdaBN complet,hazelnut,0,gamma,5,39,27.343,45.737,1.673
+AdaBN complet,hazelnut,0,luminosite,1,39,24.89,68.218,2.741
+AdaBN complet,hazelnut,0,luminosite,3,39,25.312,51.981,2.054
+AdaBN complet,hazelnut,0,luminosite,5,39,25.649,33.267,1.297
+AdaBN complet,hazelnut,0,ombrage,1,39,25.059,27.392,1.093
+AdaBN complet,hazelnut,0,ombrage,3,39,26.153,31.808,1.216
+AdaBN complet,hazelnut,0,ombrage,5,39,26.507,33.1,1.249
+AdaBN complet,hazelnut,0,reference,0,39,24.95,56.479,2.264
+AdaBN complet,hazelnut,0,temperature,1,39,24.882,74.049,2.976
+AdaBN complet,hazelnut,0,temperature,3,39,24.94,76.541,3.069
+AdaBN complet,hazelnut,0,temperature,5,39,25.141,44.415,1.767
+AdaBN complet,hazelnut,1,contraste,1,39,24.736,28.202,1.14
+AdaBN complet,hazelnut,1,contraste,3,39,24.855,33.413,1.344
+AdaBN complet,hazelnut,1,contraste,5,39,25.329,29.203,1.153
+AdaBN complet,hazelnut,1,gamma,1,39,24.808,30.013,1.21
+AdaBN complet,hazelnut,1,gamma,3,39,26.698,35.741,1.339
+AdaBN complet,hazelnut,1,gamma,5,39,28.816,40.951,1.421
+AdaBN complet,hazelnut,1,luminosite,1,39,24.522,36.53,1.49
+AdaBN complet,hazelnut,1,luminosite,3,39,24.713,50.16,2.03
+AdaBN complet,hazelnut,1,luminosite,5,39,24.853,65.302,2.628
+AdaBN complet,hazelnut,1,ombrage,1,39,24.481,40.136,1.639
+AdaBN complet,hazelnut,1,ombrage,3,39,24.781,48.592,1.961
+AdaBN complet,hazelnut,1,ombrage,5,39,25.649,39.022,1.521
+AdaBN complet,hazelnut,1,reference,0,39,24.771,28.378,1.146
+AdaBN complet,hazelnut,1,temperature,1,39,24.62,28.118,1.142
+AdaBN complet,hazelnut,1,temperature,3,39,24.868,34.135,1.373
+AdaBN complet,hazelnut,1,temperature,5,39,25.083,31.338,1.249
+AdaBN complet,hazelnut,2,contraste,1,39,25.188,33.037,1.312
+AdaBN complet,hazelnut,2,contraste,3,39,25.086,32.124,1.281
+AdaBN complet,hazelnut,2,contraste,5,39,25.549,49.613,1.942
+AdaBN complet,hazelnut,2,gamma,1,39,25.522,50.748,1.988
+AdaBN complet,hazelnut,2,gamma,3,39,26.541,46.747,1.761
+AdaBN complet,hazelnut,2,gamma,5,39,28.917,40.655,1.406
+AdaBN complet,hazelnut,2,luminosite,1,39,25.242,46.654,1.848
+AdaBN complet,hazelnut,2,luminosite,3,39,25.32,69.412,2.741
+AdaBN complet,hazelnut,2,luminosite,5,39,25.207,57.702,2.289
+AdaBN complet,hazelnut,2,ombrage,1,39,25.133,46.993,1.87
+AdaBN complet,hazelnut,2,ombrage,3,39,25.71,42.268,1.644
+AdaBN complet,hazelnut,2,ombrage,5,39,26.056,32.707,1.255
+AdaBN complet,hazelnut,2,reference,0,39,25.359,60.248,2.376
+AdaBN complet,hazelnut,2,temperature,1,39,25.287,87.789,3.472
+AdaBN complet,hazelnut,2,temperature,3,39,25.336,135.974,5.367
+AdaBN complet,hazelnut,2,temperature,5,39,25.336,60.118,2.373
+B2b,bottle,0,contraste,1,21,10.17,12.946,1.273
+B2b,bottle,0,contraste,3,21,10.755,13.901,1.293
+B2b,bottle,0,contraste,5,21,12.366,14.115,1.141
+B2b,bottle,0,gamma,1,21,10.255,13.361,1.303
+B2b,bottle,0,gamma,3,21,11.288,13.448,1.191
+B2b,bottle,0,gamma,5,21,17.111,17.915,1.047
+B2b,bottle,0,luminosite,1,21,10.239,12.675,1.238
+B2b,bottle,0,luminosite,3,21,10.855,13.224,1.218
+B2b,bottle,0,luminosite,5,21,12.008,13.98,1.164
+B2b,bottle,0,ombrage,1,21,10.967,13.466,1.228
+B2b,bottle,0,ombrage,3,21,14.414,15.65,1.086
+B2b,bottle,0,ombrage,5,21,16.077,16.641,1.035
+B2b,bottle,0,reference,0,21,10.142,12.918,1.274
+B2b,bottle,0,temperature,1,21,10.19,13.232,1.298
+B2b,bottle,0,temperature,3,21,10.581,13.42,1.268
+B2b,bottle,0,temperature,5,21,11.072,14.479,1.308
+B2b,bottle,1,contraste,1,21,10.268,12.64,1.231
+B2b,bottle,1,contraste,3,21,10.5,13.345,1.271
+B2b,bottle,1,contraste,5,21,12.242,15.058,1.23
+B2b,bottle,1,gamma,1,21,10.283,12.79,1.244
+B2b,bottle,1,gamma,3,21,10.979,13.725,1.25
+B2b,bottle,1,gamma,5,21,17.142,18.35,1.07
+B2b,bottle,1,luminosite,1,21,10.321,12.645,1.225
+B2b,bottle,1,luminosite,3,21,10.748,13.114,1.22
+B2b,bottle,1,luminosite,5,21,12.246,14.071,1.149
+B2b,bottle,1,ombrage,1,21,10.876,12.995,1.195
+B2b,bottle,1,ombrage,3,21,13.918,18.193,1.307
+B2b,bottle,1,ombrage,5,21,15.793,16.839,1.066
+B2b,bottle,1,reference,0,21,10.213,12.408,1.215
+B2b,bottle,1,temperature,1,21,10.254,12.576,1.227
+B2b,bottle,1,temperature,3,21,10.366,12.863,1.241
+B2b,bottle,1,temperature,5,21,10.75,13.525,1.258
+B2b,bottle,2,contraste,1,21,10.039,19.079,1.901
+B2b,bottle,2,contraste,3,21,10.484,19.752,1.884
+B2b,bottle,2,contraste,5,21,12.16,21.521,1.77
+B2b,bottle,2,gamma,1,21,10.253,19.929,1.944
+B2b,bottle,2,gamma,3,21,11.235,19.58,1.743
+B2b,bottle,2,gamma,5,21,16.848,21.568,1.28
+B2b,bottle,2,luminosite,1,21,10.035,19.271,1.92
+B2b,bottle,2,luminosite,3,21,10.447,18.917,1.811
+B2b,bottle,2,luminosite,5,21,11.902,20.05,1.685
+B2b,bottle,2,ombrage,1,21,10.79,19.426,1.8
+B2b,bottle,2,ombrage,3,21,14.465,19.455,1.345
+B2b,bottle,2,ombrage,5,21,15.909,20.68,1.3
+B2b,bottle,2,reference,0,21,10.048,19.19,1.91
+B2b,bottle,2,temperature,1,21,10.103,18.973,1.878
+B2b,bottle,2,temperature,3,21,10.394,19.369,1.864
+B2b,bottle,2,temperature,5,21,10.677,19.295,1.807
+B2b,carpet,0,contraste,1,28,10.071,11.094,1.102
+B2b,carpet,0,contraste,3,28,10.241,11.433,1.116
+B2b,carpet,0,contraste,5,28,10.413,11.532,1.107
+B2b,carpet,0,gamma,1,28,10.102,11.448,1.133
+B2b,carpet,0,gamma,3,28,10.411,12.052,1.158
+B2b,carpet,0,gamma,5,28,10.906,12.904,1.183
+B2b,carpet,0,luminosite,1,28,10.078,10.932,1.085
+B2b,carpet,0,luminosite,3,28,10.212,11.458,1.122
+B2b,carpet,0,luminosite,5,28,10.369,11.257,1.086
+B2b,carpet,0,ombrage,1,28,10.094,10.872,1.077
+B2b,carpet,0,ombrage,3,28,10.295,11.04,1.072
+B2b,carpet,0,ombrage,5,28,10.601,11.263,1.062
+B2b,carpet,0,reference,0,28,10.13,10.839,1.07
+B2b,carpet,0,temperature,1,28,10.094,10.929,1.083
+B2b,carpet,0,temperature,3,28,10.201,11.389,1.116
+B2b,carpet,0,temperature,5,28,10.292,11.418,1.109
+B2b,carpet,1,contraste,1,28,10.319,11.416,1.106
+B2b,carpet,1,contraste,3,28,10.321,11.408,1.105
+B2b,carpet,1,contraste,5,28,10.544,11.678,1.108
+B2b,carpet,1,gamma,1,28,10.353,11.498,1.111
+B2b,carpet,1,gamma,3,28,10.702,11.676,1.091
+B2b,carpet,1,gamma,5,28,10.971,12.344,1.125
+B2b,carpet,1,luminosite,1,28,10.314,11.47,1.112
+B2b,carpet,1,luminosite,3,28,10.295,11.471,1.114
+B2b,carpet,1,luminosite,5,28,10.466,11.677,1.116
+B2b,carpet,1,ombrage,1,28,10.317,11.401,1.105
+B2b,carpet,1,ombrage,3,28,10.289,11.402,1.108
+B2b,carpet,1,ombrage,5,28,10.566,12.183,1.153
+B2b,carpet,1,reference,0,28,10.376,11.371,1.096
+B2b,carpet,1,temperature,1,28,10.379,11.575,1.115
+B2b,carpet,1,temperature,3,28,10.438,11.828,1.133
+B2b,carpet,1,temperature,5,28,10.541,12.001,1.139
+B2b,carpet,2,contraste,1,28,10.02,10.526,1.051
+B2b,carpet,2,contraste,3,28,10.058,10.696,1.063
+B2b,carpet,2,contraste,5,28,10.346,10.937,1.057
+B2b,carpet,2,gamma,1,28,10.172,10.761,1.058
+B2b,carpet,2,gamma,3,28,10.387,11.168,1.075
+B2b,carpet,2,gamma,5,28,10.81,11.754,1.087
+B2b,carpet,2,luminosite,1,28,10.062,10.58,1.051
+B2b,carpet,2,luminosite,3,28,10.138,10.761,1.061
+B2b,carpet,2,luminosite,5,28,10.272,10.92,1.063
+B2b,carpet,2,ombrage,1,28,10.098,10.569,1.047
+B2b,carpet,2,ombrage,3,28,10.233,10.855,1.061
+B2b,carpet,2,ombrage,5,28,10.604,11.141,1.051
+B2b,carpet,2,reference,0,28,10.07,10.565,1.049
+B2b,carpet,2,temperature,1,28,10.112,10.529,1.041
+B2b,carpet,2,temperature,3,28,10.132,10.682,1.054
+B2b,carpet,2,temperature,5,28,10.373,10.844,1.045
+B2b,hazelnut,0,contraste,1,39,16.668,18.641,1.118
+B2b,hazelnut,0,contraste,3,39,17.033,18.909,1.11
+B2b,hazelnut,0,contraste,5,39,17.713,19.501,1.101
+B2b,hazelnut,0,gamma,1,39,16.668,18.578,1.115
+B2b,hazelnut,0,gamma,3,39,17.277,19.206,1.112
+B2b,hazelnut,0,gamma,5,39,18.636,20.356,1.092
+B2b,hazelnut,0,luminosite,1,39,16.647,18.599,1.117
+B2b,hazelnut,0,luminosite,3,39,16.748,18.446,1.101
+B2b,hazelnut,0,luminosite,5,39,17.078,18.945,1.109
+B2b,hazelnut,0,ombrage,1,39,16.63,18.614,1.119
+B2b,hazelnut,0,ombrage,3,39,16.67,18.518,1.111
+B2b,hazelnut,0,ombrage,5,39,16.853,18.734,1.112
+B2b,hazelnut,0,reference,0,39,16.607,18.508,1.114
+B2b,hazelnut,0,temperature,1,39,16.611,18.539,1.116
+B2b,hazelnut,0,temperature,3,39,16.676,18.82,1.129
+B2b,hazelnut,0,temperature,5,39,17.011,19.105,1.123
+B2b,hazelnut,1,contraste,1,39,16.414,18.031,1.098
+B2b,hazelnut,1,contraste,3,39,16.875,18.513,1.097
+B2b,hazelnut,1,contraste,5,39,17.575,19.51,1.11
+B2b,hazelnut,1,gamma,1,39,16.397,18.17,1.108
+B2b,hazelnut,1,gamma,3,39,17.081,19.1,1.118
+B2b,hazelnut,1,gamma,5,39,18.858,20.155,1.069
+B2b,hazelnut,1,luminosite,1,39,16.299,17.97,1.103
+B2b,hazelnut,1,luminosite,3,39,16.619,18.358,1.105
+B2b,hazelnut,1,luminosite,5,39,17.002,18.611,1.095
+B2b,hazelnut,1,ombrage,1,39,16.327,17.986,1.102
+B2b,hazelnut,1,ombrage,3,39,16.517,18.193,1.101
+B2b,hazelnut,1,ombrage,5,39,16.57,18.54,1.119
+B2b,hazelnut,1,reference,0,39,16.369,18.079,1.104
+B2b,hazelnut,1,temperature,1,39,16.357,18.008,1.101
+B2b,hazelnut,1,temperature,3,39,16.504,18.085,1.096
+B2b,hazelnut,1,temperature,5,39,16.85,18.341,1.088
+B2b,hazelnut,2,contraste,1,39,16.584,18.311,1.104
+B2b,hazelnut,2,contraste,3,39,16.938,18.79,1.109
+B2b,hazelnut,2,contraste,5,39,17.886,19.195,1.073
+B2b,hazelnut,2,gamma,1,39,16.553,18.396,1.111
+B2b,hazelnut,2,gamma,3,39,17.18,19.284,1.122
+B2b,hazelnut,2,gamma,5,39,18.842,20.633,1.095
+B2b,hazelnut,2,luminosite,1,39,16.485,18.36,1.114
+B2b,hazelnut,2,luminosite,3,39,16.634,18.733,1.126
+B2b,hazelnut,2,luminosite,5,39,17.007,18.847,1.108
+B2b,hazelnut,2,ombrage,1,39,16.548,18.14,1.096
+B2b,hazelnut,2,ombrage,3,39,16.592,18.327,1.105
+B2b,hazelnut,2,ombrage,5,39,16.741,18.221,1.088
+B2b,hazelnut,2,reference,0,39,16.527,18.31,1.108
+B2b,hazelnut,2,temperature,1,39,16.603,18.193,1.096
+B2b,hazelnut,2,temperature,3,39,16.771,18.351,1.094
+B2b,hazelnut,2,temperature,5,39,16.99,18.547,1.092
+vanilla,bottle,0,contraste,1,21,10.566,12.273,1.162
+vanilla,bottle,0,contraste,3,21,11.244,13.546,1.205
+vanilla,bottle,0,contraste,5,21,13.645,15.044,1.103
+vanilla,bottle,0,gamma,1,21,10.965,13.423,1.224
+vanilla,bottle,0,gamma,3,21,12.657,14.076,1.112
+vanilla,bottle,0,gamma,5,21,21.642,23.157,1.07
+vanilla,bottle,0,luminosite,1,21,10.679,12.959,1.214
+vanilla,bottle,0,luminosite,3,21,11.632,13.022,1.119
+vanilla,bottle,0,luminosite,5,21,12.752,14.166,1.111
+vanilla,bottle,0,ombrage,1,21,11.832,13.052,1.103
+vanilla,bottle,0,ombrage,3,21,17.26,19.799,1.147
+vanilla,bottle,0,ombrage,5,21,20.745,21.616,1.042
+vanilla,bottle,0,reference,0,21,10.53,12.713,1.207
+vanilla,bottle,0,temperature,1,21,10.586,12.575,1.188
+vanilla,bottle,0,temperature,3,21,12.123,13.559,1.118
+vanilla,bottle,0,temperature,5,21,14.114,15.179,1.075
+vanilla,bottle,1,contraste,1,21,10.335,13.634,1.319
+vanilla,bottle,1,contraste,3,21,10.957,14.323,1.307
+vanilla,bottle,1,contraste,5,21,13.656,15.296,1.12
+vanilla,bottle,1,gamma,1,21,10.613,13.955,1.315
+vanilla,bottle,1,gamma,3,21,12.543,15.324,1.222
+vanilla,bottle,1,gamma,5,21,21.964,23.676,1.078
+vanilla,bottle,1,luminosite,1,21,10.47,13.713,1.31
+vanilla,bottle,1,luminosite,3,21,11.174,14.245,1.275
+vanilla,bottle,1,luminosite,5,21,12.619,14.706,1.165
+vanilla,bottle,1,ombrage,1,21,11.749,14.681,1.25
+vanilla,bottle,1,ombrage,3,21,17.22,22.933,1.332
+vanilla,bottle,1,ombrage,5,21,20.717,22.143,1.069
+vanilla,bottle,1,reference,0,21,10.456,13.342,1.276
+vanilla,bottle,1,temperature,1,21,10.678,13.369,1.252
+vanilla,bottle,1,temperature,3,21,11.589,14.338,1.237
+vanilla,bottle,1,temperature,5,21,13.287,15.881,1.195
+vanilla,bottle,2,contraste,1,21,10.6,16.853,1.59
+vanilla,bottle,2,contraste,3,21,11.224,16.99,1.514
+vanilla,bottle,2,contraste,5,21,13.565,19.279,1.421
+vanilla,bottle,2,gamma,1,21,10.795,18.193,1.685
+vanilla,bottle,2,gamma,3,21,12.482,18.23,1.46
+vanilla,bottle,2,gamma,5,21,21.629,24.361,1.126
+vanilla,bottle,2,luminosite,1,21,10.459,16.721,1.599
+vanilla,bottle,2,luminosite,3,21,11.419,16.129,1.412
+vanilla,bottle,2,luminosite,5,21,12.281,17.417,1.418
+vanilla,bottle,2,ombrage,1,21,11.639,17.014,1.462
+vanilla,bottle,2,ombrage,3,21,17.892,20.842,1.165
+vanilla,bottle,2,ombrage,5,21,20.966,22.003,1.049
+vanilla,bottle,2,reference,0,21,10.397,17.195,1.654
+vanilla,bottle,2,temperature,1,21,10.59,16.641,1.571
+vanilla,bottle,2,temperature,3,21,11.803,16.66,1.412
+vanilla,bottle,2,temperature,5,21,13.366,17.032,1.274
+vanilla,carpet,0,contraste,1,28,10.478,11.887,1.134
+vanilla,carpet,0,contraste,3,28,11.336,12.753,1.125
+vanilla,carpet,0,contraste,5,28,12.895,14.1,1.093
+vanilla,carpet,0,gamma,1,28,10.865,13.412,1.234
+vanilla,carpet,0,gamma,3,28,13.112,17.195,1.311
+vanilla,carpet,0,gamma,5,28,16.092,19.811,1.231
+vanilla,carpet,0,luminosite,1,28,10.642,11.769,1.106
+vanilla,carpet,0,luminosite,3,28,11.164,12.902,1.156
+vanilla,carpet,0,luminosite,5,28,12.873,14.14,1.098
+vanilla,carpet,0,ombrage,1,28,10.59,11.704,1.105
+vanilla,carpet,0,ombrage,3,28,10.844,11.983,1.105
+vanilla,carpet,0,ombrage,5,28,12.659,14.341,1.133
+vanilla,carpet,0,reference,0,28,10.509,11.7,1.113
+vanilla,carpet,0,temperature,1,28,10.844,12.188,1.124
+vanilla,carpet,0,temperature,3,28,12.24,13.765,1.125
+vanilla,carpet,0,temperature,5,28,14.104,15.485,1.098
+vanilla,carpet,1,contraste,1,28,10.837,12.939,1.194
+vanilla,carpet,1,contraste,3,28,11.345,13.061,1.151
+vanilla,carpet,1,contraste,5,28,12.925,14.186,1.098
+vanilla,carpet,1,gamma,1,28,11.187,13.955,1.247
+vanilla,carpet,1,gamma,3,28,13.243,15.667,1.183
+vanilla,carpet,1,gamma,5,28,16.041,19.427,1.211
+vanilla,carpet,1,luminosite,1,28,10.737,13.013,1.212
+vanilla,carpet,1,luminosite,3,28,11.433,13.288,1.162
+vanilla,carpet,1,luminosite,5,28,12.951,14.575,1.125
+vanilla,carpet,1,ombrage,1,28,10.757,12.886,1.198
+vanilla,carpet,1,ombrage,3,28,11.074,12.708,1.148
+vanilla,carpet,1,ombrage,5,28,12.669,14.928,1.178
+vanilla,carpet,1,reference,0,28,10.8,13.318,1.233
+vanilla,carpet,1,temperature,1,28,11.278,13.738,1.218
+vanilla,carpet,1,temperature,3,28,12.446,14.425,1.159
+vanilla,carpet,1,temperature,5,28,14.069,15.806,1.123
+vanilla,carpet,2,contraste,1,28,10.447,11.366,1.088
+vanilla,carpet,2,contraste,3,28,11.081,11.859,1.07
+vanilla,carpet,2,contraste,5,28,12.845,13.595,1.058
+vanilla,carpet,2,gamma,1,28,10.845,12.592,1.161
+vanilla,carpet,2,gamma,3,28,13.088,15.691,1.199
+vanilla,carpet,2,gamma,5,28,16.007,17.786,1.111
+vanilla,carpet,2,luminosite,1,28,10.428,11.392,1.092
+vanilla,carpet,2,luminosite,3,28,11.213,12.022,1.072
+vanilla,carpet,2,luminosite,5,28,12.791,13.624,1.065
+vanilla,carpet,2,ombrage,1,28,10.541,11.458,1.087
+vanilla,carpet,2,ombrage,3,28,10.858,11.579,1.066
+vanilla,carpet,2,ombrage,5,28,12.752,13.758,1.079
+vanilla,carpet,2,reference,0,28,10.471,11.462,1.095
+vanilla,carpet,2,temperature,1,28,10.923,11.865,1.086
+vanilla,carpet,2,temperature,3,28,12.198,12.937,1.061
+vanilla,carpet,2,temperature,5,28,14.062,14.694,1.045
+vanilla,hazelnut,0,contraste,1,39,16.807,19.111,1.137
+vanilla,hazelnut,0,contraste,3,39,17.133,19.071,1.113
+vanilla,hazelnut,0,contraste,5,39,17.696,19.488,1.101
+vanilla,hazelnut,0,gamma,1,39,17.086,19.33,1.131
+vanilla,hazelnut,0,gamma,3,39,18.331,20.153,1.099
+vanilla,hazelnut,0,gamma,5,39,24.784,26.003,1.049
+vanilla,hazelnut,0,luminosite,1,39,16.882,19.146,1.134
+vanilla,hazelnut,0,luminosite,3,39,17.129,18.956,1.107
+vanilla,hazelnut,0,luminosite,5,39,17.326,19.122,1.104
+vanilla,hazelnut,0,ombrage,1,39,16.818,19.073,1.134
+vanilla,hazelnut,0,ombrage,3,39,16.899,19.082,1.129
+vanilla,hazelnut,0,ombrage,5,39,17.137,18.663,1.089
+vanilla,hazelnut,0,reference,0,39,16.804,19.281,1.147
+vanilla,hazelnut,0,temperature,1,39,16.797,19.354,1.152
+vanilla,hazelnut,0,temperature,3,39,17.04,19.469,1.143
+vanilla,hazelnut,0,temperature,5,39,17.5,19.705,1.126
+vanilla,hazelnut,1,contraste,1,39,16.518,19.485,1.18
+vanilla,hazelnut,1,contraste,3,39,16.948,19.627,1.158
+vanilla,hazelnut,1,contraste,5,39,17.729,19.679,1.11
+vanilla,hazelnut,1,gamma,1,39,16.802,19.67,1.171
+vanilla,hazelnut,1,gamma,3,39,17.608,20.39,1.158
+vanilla,hazelnut,1,gamma,5,39,25.144,26.527,1.055
+vanilla,hazelnut,1,luminosite,1,39,16.547,19.494,1.178
+vanilla,hazelnut,1,luminosite,3,39,16.716,19.625,1.174
+vanilla,hazelnut,1,luminosite,5,39,16.939,19.505,1.151
+vanilla,hazelnut,1,ombrage,1,39,16.589,19.351,1.166
+vanilla,hazelnut,1,ombrage,3,39,16.574,19.567,1.181
+vanilla,hazelnut,1,ombrage,5,39,16.841,19.69,1.169
+vanilla,hazelnut,1,reference,0,39,16.594,19.484,1.174
+vanilla,hazelnut,1,temperature,1,39,16.576,19.413,1.171
+vanilla,hazelnut,1,temperature,3,39,16.864,19.558,1.16
+vanilla,hazelnut,1,temperature,5,39,17.173,19.954,1.162
+vanilla,hazelnut,2,contraste,1,39,16.842,19.545,1.16
+vanilla,hazelnut,2,contraste,3,39,16.786,19.624,1.169
+vanilla,hazelnut,2,contraste,5,39,17.857,20.909,1.171
+vanilla,hazelnut,2,gamma,1,39,16.89,19.842,1.175
+vanilla,hazelnut,2,gamma,3,39,18.046,21.22,1.176
+vanilla,hazelnut,2,gamma,5,39,25.083,26.351,1.051
+vanilla,hazelnut,2,luminosite,1,39,16.896,19.574,1.159
+vanilla,hazelnut,2,luminosite,3,39,17.111,19.621,1.147
+vanilla,hazelnut,2,luminosite,5,39,17.251,19.742,1.144
+vanilla,hazelnut,2,ombrage,1,39,16.849,19.409,1.152
+vanilla,hazelnut,2,ombrage,3,39,16.911,19.606,1.159
+vanilla,hazelnut,2,ombrage,5,39,17.001,19.594,1.153
+vanilla,hazelnut,2,reference,0,39,16.803,19.598,1.166
+vanilla,hazelnut,2,temperature,1,39,16.809,19.539,1.162
+vanilla,hazelnut,2,temperature,3,39,16.868,19.717,1.169
+vanilla,hazelnut,2,temperature,5,39,17.567,20.095,1.144
