@@ -115,6 +115,17 @@ Choix sur la **validation** (sévérités 2, 4) (`results/b2_validation_avec_c.c
   MVTec renvoie le fichier de Sheet Metal. Vial est donc retirée pour une raison pratique, et non à
   cause d'un résultat. I5 porte sur Fruit Jelly et Sheet Metal.
 
+## Semaine 12 : MVTec AD 2, décisions prises avant le calcul (notées le 26/12/2026)
+- **Catégories :** Fruit Jelly et Sheet Metal (Vial retirée, lien faux : voir plus haut).
+- **Partie notée :** `test_public`, qui contient des images de chaque éclairage (regular, overexposed,
+  underexposed, shift_1, ...), avec leurs étiquettes ; regardée une seule fois. L'éclairage est lu dans
+  le nom du fichier. Les parties test_private et test_private_mixed ne sont notées que par le serveur.
+- **Protocole inchangé (protocole-v1) :** banque de 200 images de train/good au plus (graine 0),
+  coreset 10 %, seuil conforme (α = 5 %) sur validation/good, vanilla et B2b, aucun réglage.
+- **Prétraitement :** les images d'AD 2 ne sont pas carrées. Au lieu de Resize(256) + CenterCrop(224),
+  qui couperait une grande partie de l'objet (surtout pour Sheet Metal, très allongée), l'image entière
+  est redimensionnée en 224 × 224, pour la banque, la validation et le test. Décidé avant le calcul.
+
 ## Prochaines étapes (semaines 9–14)
 - Intervalles de confiance par bootstrap et 3 graines (coreset, découpage).
 - Ablations : couches (layer2 seule, layer3 seule), taille du coreset (1, 10, 25 %),
