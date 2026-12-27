@@ -69,7 +69,9 @@ function rejouer(d, images) {
 
 function conclure(d) {
   if (d.fausse_alerte) return;
-  if (d.seuil_alerte === null) {
+  if (d.avertissement) {
+    annoncer("Alerte désactivée pour cette pièce", d.avertissement);
+  } else if (d.seuil_alerte === null) {
     const avant = d.derive[d.image_fin_fenetre.indexOf(d.changement)], fin = d.derive[d.derive.length - 1];
     annoncer(`Dérive de ${nombre(avant)} à ${nombre(fin)}`, "Pas d'alerte automatique : son seuil n'est pas encore calculé (results/alerte/seuil_alerte.json).");
   } else if (d.image_alerte === null) {
