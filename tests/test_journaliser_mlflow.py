@@ -40,3 +40,12 @@ def test_tous_les_tableaux_du_depot_se_lisent():
         p = RACINE / "results" / fichier
         if p.exists():
             assert len(j.runs_du_tableau(pd.read_csv(p), cles)) > 0, fichier
+
+
+def test_vider_garde_le_dossier(tmp_path):
+    # dans Docker, mlruns/ est un volume : on vide son contenu sans supprimer le dossier
+    (tmp_path / "artefacts" / "x").mkdir(parents=True)
+    (tmp_path / "mlflow.db").write_text("base")
+    j.vider(tmp_path)
+    assert tmp_path.exists() and list(tmp_path.iterdir()) == []
+    j.vider(tmp_path / "absent")                     # dossier absent : pas d'erreur

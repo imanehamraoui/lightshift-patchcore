@@ -77,6 +77,18 @@ def runs_du_tableau(df, cles):
     return out
 
 
+def vider(dossier):
+    """Efface le CONTENU du dossier, pas le dossier : dans Docker, c'est un volume monte."""
+    dossier = Path(dossier)
+    if not dossier.exists():
+        return
+    for p in dossier.iterdir():
+        if p.is_dir() and not p.is_symlink():
+            shutil.rmtree(p)
+        else:
+            p.unlink()
+
+
 def commit_git():
     try:                                   # git absent (conteneur MLflow) : pas d'erreur
         r = subprocess.run(["git", "-C", str(RACINE_DEPOT), "rev-parse", "--short", "HEAD"],
@@ -89,8 +101,8 @@ def commit_git():
 def journaliser(resultats, dossier_mlruns, reinitialiser=False):
     import mlflow
     resultats, dossier_mlruns = Path(resultats), Path(dossier_mlruns).resolve()
-    if reinitialiser and dossier_mlruns.exists():
-        shutil.rmtree(dossier_mlruns)
+    if reinitialiser:
+        vider(dossier_mlruns)
     dossier_mlruns.mkdir(parents=True, exist_ok=True)
     # base SQLite (le stockage en simples fichiers est en maintenance dans MLflow 3)
     mlflow.set_tracking_uri(f"sqlite:///{dossier_mlruns / 'mlflow.db'}")
