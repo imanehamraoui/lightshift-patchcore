@@ -1,0 +1,20 @@
+# I8 : lancement en une commande :  docker compose up --build
+# Puis ouvrir http://localhost:8000 (interface) ou http://localhost:8000/docs (API).
+services:
+  api:
+    build: .
+    image: lightshift-patchcore:latest
+    container_name: lightshift-api
+    ports:
+      - "8000:8000"
+    environment:
+      LIGHTSHIFT_CATEGORIES: "bottle,carpet,hazelnut"
+    volumes:
+      # images MVTec AD (non publiees : a telecharger soi-meme, voir docs/donnees.md)
+      - ./data/MVTecAD:/app/data/MVTecAD:ro
+      # banques memoire construites au premier appel d'une categorie, gardees entre deux lancements
+      - modeles:/app/modeles
+    restart: unless-stopped
+
+volumes:
+  modeles:
