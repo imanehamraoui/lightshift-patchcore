@@ -85,6 +85,8 @@ const SUITES = [
     [["Méthode", (x) => NOMS_CONFIG[x.methode]], ["Fausses alarmes", (x) => pourcent(x.fpr)], ["Défauts trouvés", (x) => pourcent(x.rappel)], ["F1", (x) => nombre(x.f1, 3)],
       ["Écart de F1 avec notre méthode", (x) => intervalle({ d: x.f1_diff, d_ic_bas: x.f1_diff_ic_bas, d_ic_haut: x.f1_diff_ic_haut }, "d", (v) => nombre(v, 3))]],
     null, (x) => x.categorie === "toutes"],
+  ["baselines/grid/tableau_grid.csv", "La grille, face aux autres méthodes", "Sur cette texture, PatchCore avec le seuil recalibré reste le plus sûr. AdaBN n'y fonctionne pas, même corrigé.",
+    [["Méthode", (x) => NOMS_CONFIG[x.configuration]], ...COLONNES_MESURES], estNotre],
   ["mvtec_ad2/resultats.csv", "De vraies photos sous plusieurs lumières : MVTec AD 2", "Seuil réglé une seule fois, sous la lumière normale. Les deux méthodes manquent beaucoup de défauts, même sous la lumière normale. Très peu de pièces normales par lumière (4 ou 5).",
     [["Pièce", (x) => NOMS_AD2[x.categorie]], ["Lumière", (x) => LUMIERES_AD2[x.eclairage] || x.eclairage, "texte"], ["Méthode", (x) => NOMS_CONFIG[x.methode], "texte"],
       ["Fausses alarmes", (x) => pourcent(x.fpr)], ["Défauts trouvés", (x) => pourcent(x.rappel)], ["AUROC", (x) => nombre(x.auroc, 3)]], null],
