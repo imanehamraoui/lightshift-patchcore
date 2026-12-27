@@ -1,0 +1,31 @@
+methode,decalage,graine,auroc
+vanilla,non,0,0.9788
+vanilla,non,1,0.9727
+vanilla,non,2,0.9697
+vanilla,oui,0,0.9798
+vanilla,oui,1,0.9741
+vanilla,oui,2,0.9697
+B2b,non,0,0.9364
+B2b,non,1,0.9455
+B2b,non,2,0.9636
+B2b,oui,0,0.9208
+B2b,oui,1,0.9329
+B2b,oui,2,0.9513
+STFPM,non,0,0.9697
+STFPM,non,1,0.9697
+STFPM,non,2,0.9697
+STFPM,oui,0,0.8465
+STFPM,oui,1,0.8966
+STFPM,oui,2,0.8677
+AdaBN,non,0,0.4576
+AdaBN,non,1,0.4545
+AdaBN,non,2,0.4939
+AdaBN,oui,0,0.4032
+AdaBN,oui,1,0.5303
+AdaBN,oui,2,0.5164
+AdaBN complet,non,0,0.5182
+AdaBN complet,non,1,0.5485
+AdaBN complet,non,2,0.5242
+AdaBN complet,oui,0,0.4929
+AdaBN complet,oui,1,0.6582
+AdaBN complet,oui,2,0.5937
